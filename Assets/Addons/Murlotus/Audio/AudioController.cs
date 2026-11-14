@@ -1,408 +1,410 @@
-using UnityEngine;
+﻿using System;
 using System.Collections.Generic;
-using System.Collections;
 using DG.Tweening;
-using static SoundType;
-using Unity.VisualScripting;
+using UnityEngine;
+using static SoundclipType;
 
 [DefaultExecutionOrder(-100)]
 public class AudioController : MonoBehaviour
 {
-    public AudioSource BaseLoopSource
-    {
-        get
-        {
-            return loopSources[0];
-        }
-    }
+    private readonly List<AudioSource> loopSources = new List<AudioSource>();
+    private readonly List<AudioSource> sfxSources = new List<AudioSource>();
+    private readonly Dictionary<string, AudioClip> loopClips = new Dictionary<string, AudioClip>(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, AudioClip> sfxClips = new Dictionary<string, AudioClip>(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<AudioSource, float> sourceVolumes = new Dictionary<AudioSource, float>();
 
-    //public static AudioController Instance = null;
-
-
-    [Range(0, 1)] public float SFXVolume;
-    [Range(0, 1)] public float AmbientVolume;
-
-    [Range(0, 1)] public float MusicVolume;
-
-    [SerializeField]
-    private List<AudioSource> loopSources = new List<AudioSource>();
-
-    public List<AudioSource> SFXActive = new List<AudioSource>();
-
-
-    private List<AudioClip> sfx = new List<AudioClip>();
-    private List<AudioClip> loops = new List<AudioClip>();
-
-    private Dictionary<string, int> lastPlayedSounds = new Dictionary<string, int>();
-    private Dictionary<string, float> limitedFrequencySounds = new Dictionary<string, float>();
-
-    private int[] DEFAULT_LOOPSOURCE_INDICES = new int[] {0};
-    private const string SOUNDID_REPEAT_DELIMITER = "#";
-
-    public bool underwater;
-
-    public AudioReverbZone audioReverbZone;
+    [Range(0f, 1f)] public float MusicVolume = 1f;
+    [Range(0f, 1f)] public float SFXVolume = 1f;
 
     private void Awake()
     {
+        if (G.audio != null && G.audio != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         G.audio = this;
-
-        SFXVolume = 1f;
-        AmbientVolume = 1f;
-        MusicVolume = 1f;
-
-        //if (Instance)
-        //{
-        //    Destroy(gameObject);
-        //    return;
-        //}
-        //Instance = this;
-        transform.parent = null;
+        LoadClips();
+        transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
-
-        foreach (object o in Resources.LoadAll("Audio/SFX"))
-        {
-            sfx.Add((AudioClip)o);
-        }
-        foreach (object o in Resources.LoadAll("Audio/Loops"))
-        {
-            loops.Add((AudioClip)o);
-        }
     }
 
-
-    // just in case
-    public AudioSource GetLoopSource(int index)
+    private void OnValidate()
     {
-        return loopSources[index];
-    }
+        MusicVolume = Mathf.Clamp01(MusicVolume);
+        SFXVolume = Mathf.Clamp01(SFXVolume);
 
-    public AudioClip GetLoopClip(string loopId)
-    {
-        return loops.Find(x => x.name.ToLowerInvariant() == loopId.ToLowerInvariant());
-    }
-    //
-    
-    //Main
-    public AudioSource PlaySound(string soundId, float volume, Vector3 position, float skipToTime = 0f, AudioParams.Pitch pitch = null,AudioParams.Randomization randomization = null,
-        AudioParams.Distortion distortion = null,AudioParams.Repetition repetition = null,bool looping = false)
-    {
-        if (repetition != null)
+        if (Application.isPlaying)
         {
-            if (RepetitionIsTooFrequent(soundId, repetition.minRepetitionFrequency,repetition.entryId))
-            {
-                return null;
-            }
-        }
-
-        string randomVariationId = soundId;
-        if (randomization != null)
-        {
-            randomVariationId = GetRandomVariationOfSound(soundId, randomization.noRepeating);
-        }
-
-        var source = CreateAudioSourceForSound(randomVariationId, position,looping);
-        if (source != null)
-        {
-            float correctVolume = NormalizeVolume(volume, SoundType.SFX);
-            source.volume = correctVolume;
-            source.time = source.clip.length * skipToTime;
-
-            if (pitch != null)
-                source.pitch = pitch.pitch;
-
-            if (distortion != null)
-            {
-                if (distortion.muffled)
-                {
-                    MuffleSource(source, distortion.cutOffFrequency, distortion.lowpassResonance);
-                }
-            }
-            else
-            {
-                if (underwater)
-                {
-                    MuffleSource(source, 1000, 1);
-                }
-            }
-
-            SFXActive.Add(source);
-            return source;
-        }
-        return null;
-    }
-
-    private string GetRandomVariationOfSound(string soundPrefix, bool noRepeating)
-    {
-        string soundId = "";
-
-        if (!string.IsNullOrEmpty(soundPrefix))
-        {
-            List<AudioClip> variations = sfx.FindAll(x => x != null && x.name.ToLowerInvariant().StartsWith(soundPrefix.ToLowerInvariant() + SOUNDID_REPEAT_DELIMITER));
-            if (variations.Count > 0)
-            {
-                int index = Random.Range(0, variations.Count) + 1;
-                if (noRepeating)
-                {
-                    if (!lastPlayedSounds.ContainsKey(soundPrefix))
-                    {
-                        lastPlayedSounds.Add(soundPrefix, index);
-                    }
-                    else
-                    {
-                        int breakOutCounter = 0;
-                        const int BREAK_OUT_THRESHOLD = 100;
-                        while (lastPlayedSounds[soundPrefix] == index && breakOutCounter < BREAK_OUT_THRESHOLD)
-                        {
-                            index = Random.Range(0, variations.Count) + 1;
-                            breakOutCounter++;
-                        }
-
-                        if (breakOutCounter >= BREAK_OUT_THRESHOLD - 1)
-                        {
-                            Debug.Log("Broke out of infinite loop! AudioController.PlayRandomSound.");
-                        }
-
-                        lastPlayedSounds[soundPrefix] = index;
-                    }
-                }
-
-                soundId = soundPrefix + SOUNDID_REPEAT_DELIMITER + index;
-            }
-            else
-            {
-                soundId = soundPrefix;
-            }
-        }
-
-        return soundId;
-    }
-
-    public AudioClip GetAudioClip(string soundId)
-    {
-        return sfx.Find(x => x.name.ToLowerInvariant() == soundId.ToLowerInvariant());
-    }
-
-    private AudioSource CreateAudioSourceForSound(string soundId, Vector3 position, bool looping)
-    {
-        if (!string.IsNullOrEmpty(soundId))
-        {
-            AudioClip sound = GetAudioClip(soundId);
-
-            if (sound != null)
-            {
-                return InstantiateAudioObject(sound, position, looping);
-            }
-        }
-
-        return null;
-    }
-
-    private AudioSource InstantiateAudioObject(AudioClip clip, Vector3 pos, bool looping)
-    {
-        GameObject tempGO = new GameObject("Audio_" + clip.name);
-        tempGO.transform.position = pos;
-
-        DontDestroyOnLoad(tempGO);
-
-        AudioSource aSource = tempGO.AddComponent<AudioSource>();
-        aSource.clip = clip;
-
-        aSource.Play();
-        if (looping)
-        {
-            aSource.loop = true;
-        }
-        else
-        {
-            Destroy(tempGO, clip.length * 3f);
-        }
-        return aSource;
-    }
-    private void MuffleSource(AudioSource source, float cutoff = 300f, float lowpassResonance = 1f)
-    {
-        var filter = source.gameObject.AddComponent<AudioLowPassFilter>();
-        filter.cutoffFrequency = cutoff;
-    }
-
-    private bool RepetitionIsTooFrequent(string soundId, float frequencyMin, string entrySuffix = "")
-    {
-        float time = Time.unscaledTime;
-        string soundKey = soundId + entrySuffix;
-
-        if (limitedFrequencySounds.ContainsKey(soundKey))
-        {
-            if (time - frequencyMin > limitedFrequencySounds[soundKey])
-            {
-                limitedFrequencySounds[soundKey] = time;
-                return false;
-            }
-        }
-        else
-        {
-            limitedFrequencySounds.Add(soundKey, time);
-            return false;
-        }
-
-        return true;
-    }
-
-    private void UnMuffleSource(AudioSource source)
-    {
-        var lowPassFilter = source.GetComponent<AudioLowPassFilter>();
-        if (lowPassFilter != null)
-        {
-            Destroy(lowPassFilter);
+            UpdateMusicVolumes();
+            UpdateSFXVolumes();
         }
     }
 
-    //Things related to lops 
-    public void MuffleLoop(float cutoff, int loopIndex = 0)
+    private void OnDestroy()
     {
-        MuffleSource(loopSources[loopIndex], cutoff);
-    }
-
-    public void UnMuffleLoop(int loopIndex = 0)
-    {
-        UnMuffleSource(loopSources[loopIndex]);
-    }
-
-
-    public void SetLoopVolumeImmediate(float volume, int sourceIndex = 0)
-    {
-        loopSources[sourceIndex].volume = volume;
-    }
-
-    public void SetLoopVolume(float volume, float duration, int sourceIndex = 0, bool cancelOtherFades = true)
-    {
-        if (cancelOtherFades)
-            CancelFades();
-        loopSources[sourceIndex].DOFade(volume, duration);
-    }
-
-    public void SetLoopPaused(bool paused)
-    {
-        foreach (AudioSource loopSource in loopSources)
-        {
-            if (paused)
-            {
-                loopSource.Pause();
-            }
-            else
-            {
-                loopSource.UnPause();
-            }
-        }
-    }
-
-    public void StopAllLoops()
-    {
-        CancelFades();
-        foreach (AudioSource loopSource in loopSources)
-        {
-            loopSource.Stop();
-        }
-    }
-
-    public void StopLoop(int sourceIndex = 0)
-    {
-        loopSources[sourceIndex].Stop();
-    }
-
-
-    public void FadeOutLoop(float fadeDuration, params int[] sourceIndices)
-    {
-        //CancelFades();
-
-        if (sourceIndices == null || sourceIndices.Length == 0)
-        {
-            sourceIndices = DEFAULT_LOOPSOURCE_INDICES;
-        }
-
-        for (int i = 0; i < sourceIndices.Length; i++)
-        {
-            AudioSource source = loopSources[sourceIndices[i]];
-            source.DOFade(0f, fadeDuration).OnComplete(() => source.Stop());
-        }
-    }
-
-    public void FadeInLoop(float fadeDuration, float toVolume, params int[] sourceIndices)
-    {
-        //CancelFades();
-
-        if (sourceIndices == null || sourceIndices.Length == 0)
-        {
-            sourceIndices = DEFAULT_LOOPSOURCE_INDICES;
-        }
-
-        for (int i = 0; i < sourceIndices.Length; i++)
-        {
-            loopSources[sourceIndices[i]].DOFade(toVolume, fadeDuration);
-        }
-    }
-    private void CancelFades()
-    {
-        foreach (var source in loopSources)
+        foreach (AudioSource source in GetComponents<AudioSource>())
         {
             source.DOKill();
         }
-    }
 
-    public void SetLoopAndPlay(string loopName,float volume,SoundType type = Music, int sourceIndex = 0, bool looping = true, bool cancelFades = true)
-    {
-        if (cancelFades)
+        if (G.audio == this)
         {
-            loopSources[sourceIndex].DOKill();
-        }
-        TrySetLoop(loopName, sourceIndex);
-        RestartLoop(sourceIndex);
-
-        loopSources[sourceIndex].volume = NormalizeVolume(volume,type);
-        loopSources[sourceIndex].loop = looping;
-    }
-
-    public void RestartLoop(int sourceIndex,float volume = 1f)
-    {
-        loopSources[sourceIndex].Stop();
-        loopSources[sourceIndex].time = 0f;
-        loopSources[sourceIndex].volume = volume;
-        loopSources[sourceIndex].pitch = 1f;
-        loopSources[sourceIndex].Play();
-    }
-
-    private void TrySetLoop(string loopName, int sourceIndex = 0)
-    {
-        AudioClip loop = GetLoop(loopName);
-
-        if (loop != null)
-        {
-            loopSources[sourceIndex].clip = loop;
-            loopSources[sourceIndex].pitch = 1f;
+            G.audio = null;
         }
     }
 
-    private AudioClip GetLoop(string loopName)
+    private void LoadClips()
     {
-        return loops.Find(x => x.name == loopName);
+        foreach (AudioClip clip in Resources.LoadAll<AudioClip>("Audio/Loops"))
+        {
+            loopClips[clip.name] = clip;
+        }
+
+        foreach (AudioClip clip in Resources.LoadAll<AudioClip>("Audio/SFX"))
+        {
+            sfxClips[clip.name] = clip;
+        }
     }
 
-    private float NormalizeVolume(float volume,SoundType type)
+    public AudioSource PlaySFX(string sfxName, float volume = 1f, float pitch = 1f, float fadeInDuration = 0f, bool loop = false)
     {
-        if(type == Music)
-           return Mathf.Clamp01(volume) * MusicVolume;
-        if(type == SFX)
+        AudioClip clip = GetSFXClip(sfxName);
+        if (clip == null)
+        {
+            Debug.LogWarning($"SFX clip not found: {sfxName}");
+            return null;
+        }
+
+        return PlaySFX(clip, volume, pitch, fadeInDuration, loop);
+    }
+
+    public AudioSource PlaySFX(AudioClip clip, float volume = 1f, float pitch = 1f, float fadeInDuration = 0f, bool loop = false)
+    {
+        if (clip == null)
+        {
+            return null;
+        }
+
+        AudioSource source = GetFreeSFXSource();
+        return PlayOnSource(source, clip, volume, pitch, loop, fadeInDuration, SFX);
+    }
+
+    public AudioSource PlayMusic(string clipName, float volume = 1f, bool loop = true, float fadeInDuration = 0f, int sourceIndex = 0)
+    {
+        AudioClip clip = GetLoopClip(clipName);
+        if (clip == null)
+        {
+            Debug.LogWarning($"Music clip not found: {clipName}");
+            return null;
+        }
+
+        return PlayMusic(clip, volume, loop, fadeInDuration, sourceIndex);
+    }
+
+    public AudioSource PlayMusic(AudioClip clip, float volume = 1f, bool loop = true, float fadeInDuration = 0f, int sourceIndex = 0)
+    {
+        if (clip == null)
+        {
+            return null;
+        }
+
+        if (sourceIndex < 0)
+        {
+            sourceIndex = 0;
+        }
+
+        AudioSource source = GetLoopSource(sourceIndex);
+        return PlayOnSource(source, clip, volume, 1f, loop, fadeInDuration, Music);
+    }
+
+    public AudioSource CrossfadeMusic(string clipName, float duration = 1f, float volume = 1f, bool loop = true, int sourceIndex = 0)
+    {
+        AudioClip clip = GetLoopClip(clipName);
+        if (clip == null)
+        {
+            Debug.LogWarning($"Music clip not found: {clipName}");
+            return null;
+        }
+
+        return CrossfadeMusic(clip, duration, volume, loop, sourceIndex);
+    }
+
+    public AudioSource CrossfadeMusic(AudioClip clip, float duration = 1f, float volume = 1f, bool loop = true, int sourceIndex = 0)
+    {
+        if (clip == null)
+        {
+            return null;
+        }
+
+        if (sourceIndex < 0)
+        {
+            sourceIndex = 0;
+        }
+
+        AudioSource oldSource = GetLoopSource(sourceIndex);
+
+        if (oldSource.isPlaying && duration > 0f)
+        {
+            AudioSource newSource = CreateAudioSource();
+            loopSources[sourceIndex] = newSource;
+            StopSource(oldSource, duration, true);
+            return PlayOnSource(newSource, clip, volume, 1f, loop, duration, Music);
+        }
+
+        return PlayMusic(clip, volume, loop, duration, sourceIndex);
+    }
+
+    public void StopSFX(AudioSource source, float fadeOutDuration = 0f)
+    {
+        StopSource(source, fadeOutDuration);
+    }
+
+    public void StopSFX(string sfxName, float fadeOutDuration = 0f)
+    {
+        if (string.IsNullOrEmpty(sfxName))
+        {
+            return;
+        }
+
+        foreach (AudioSource source in sfxSources)
+        {
+            if (source != null && source.isPlaying && source.clip != null &&
+                string.Equals(source.clip.name, sfxName, StringComparison.OrdinalIgnoreCase))
+            {
+                StopSource(source, fadeOutDuration);
+            }
+        }
+    }
+
+    public void StopAllSFX(float fadeOutDuration = 0f)
+    {
+        foreach (AudioSource source in sfxSources)
+        {
+            if (source != null && source.isPlaying)
+            {
+                StopSource(source, fadeOutDuration);
+            }
+        }
+    }
+
+    public void StopMusic(float fadeOutDuration = 0f, int sourceIndex = 0)
+    {
+        if (sourceIndex < 0 || sourceIndex >= loopSources.Count)
+        {
+            return;
+        }
+
+        StopSource(loopSources[sourceIndex], fadeOutDuration);
+    }
+
+    public void StopAllMusic(float fadeOutDuration = 0f)
+    {
+        foreach (AudioSource source in loopSources)
+        {
+            if (source != null && source.isPlaying)
+            {
+                StopSource(source, fadeOutDuration);
+            }
+        }
+    }
+
+    public void RestartMusic(int sourceIndex = 0, float volume = 1f, float fadeInDuration = 0f)
+    {
+        if (sourceIndex < 0 || sourceIndex >= loopSources.Count)
+        {
+            return;
+        }
+
+        AudioSource source = loopSources[sourceIndex];
+        if (source == null || source.clip == null)
+        {
+            return;
+        }
+
+        PlayOnSource(source, source.clip, volume, 1f, source.loop, fadeInDuration, Music);
+    }
+
+    public void ChangeMusicVolume(float volume)
+    {
+        MusicVolume = Mathf.Clamp01(volume);
+        UpdateMusicVolumes();
+    }
+
+    public void ChangeSFXVolume(float volume)
+    {
+        SFXVolume = Mathf.Clamp01(volume);
+        UpdateSFXVolumes();
+    }
+
+    public AudioClip GetLoopClip(string loopName)
+    {
+        if (string.IsNullOrEmpty(loopName))
+        {
+            return null;
+        }
+
+        loopClips.TryGetValue(loopName, out AudioClip clip);
+        return clip;
+    }
+
+    public AudioClip GetSFXClip(string sfxName)
+    {
+        if (string.IsNullOrEmpty(sfxName))
+        {
+            return null;
+        }
+
+        sfxClips.TryGetValue(sfxName, out AudioClip clip);
+        return clip;
+    }
+
+    private AudioSource PlayOnSource(AudioSource source, AudioClip clip, float volume, float pitch, bool loop, float fadeInDuration, SoundclipType type)
+    {
+        source.DOKill();
+
+        float clampedVolume = Mathf.Clamp01(volume);
+        sourceVolumes[source] = clampedVolume;
+        float targetVolume = NormalizeVolume(clampedVolume, type);
+
+        source.clip = clip;
+        source.loop = loop;
+        source.pitch = pitch;
+        source.time = 0f;
+
+        if (fadeInDuration > 0f)
+        {
+            source.volume = 0f;
+            source.Play();
+            source.DOFade(targetVolume, fadeInDuration).SetUpdate(true);
+        }
+        else
+        {
+            source.volume = targetVolume;
+            source.Play();
+        }
+
+        return source;
+    }
+
+    private void StopSource(AudioSource source, float fadeOutDuration, bool destroyOnComplete = false)
+    {
+        if (source == null)
+        {
+            return;
+        }
+
+        source.DOKill();
+
+        if (fadeOutDuration > 0f && source.isPlaying)
+        {
+            source.DOFade(0f, fadeOutDuration)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    if (source == null)
+                    {
+                        return;
+                    }
+
+                    source.Stop();
+                    source.clip = null;
+                    sourceVolumes.Remove(source);
+
+                    if (destroyOnComplete)
+                    {
+                        Destroy(source);
+                    }
+                });
+        }
+        else
+        {
+            source.Stop();
+            source.clip = null;
+            sourceVolumes.Remove(source);
+
+            if (destroyOnComplete)
+            {
+                Destroy(source);
+            }
+        }
+    }
+
+    private void UpdateMusicVolumes()
+    {
+        foreach (AudioSource source in loopSources)
+        {
+            if (source != null && source.isPlaying && !DOTween.IsTweening(source))
+            {
+                float baseVolume = sourceVolumes.TryGetValue(source, out float v) ? v : 1f;
+                source.volume = NormalizeVolume(baseVolume, Music);
+            }
+        }
+    }
+
+    private void UpdateSFXVolumes()
+    {
+        foreach (AudioSource source in sfxSources)
+        {
+            if (source != null && source.isPlaying && !DOTween.IsTweening(source))
+            {
+                float baseVolume = sourceVolumes.TryGetValue(source, out float v) ? v : 1f;
+                source.volume = NormalizeVolume(baseVolume, SFX);
+            }
+        }
+    }
+
+    private AudioSource GetLoopSource(int index)
+    {
+        while (loopSources.Count <= index)
+        {
+            loopSources.Add(CreateAudioSource());
+        }
+
+        return loopSources[index];
+    }
+
+    private AudioSource GetFreeSFXSource()
+    {
+        foreach (AudioSource source in sfxSources)
+        {
+            if (source != null && !source.isPlaying)
+            {
+                return source;
+            }
+        }
+
+        AudioSource newSource = CreateAudioSource();
+        sfxSources.Add(newSource);
+        return newSource;
+    }
+
+    private AudioSource CreateAudioSource()
+    {
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        return source;
+    }
+
+    private float NormalizeVolume(float volume, SoundclipType type)
+    {
+        if (type == Music)
+        {
+            return Mathf.Clamp01(volume) * MusicVolume;
+        }
+
+        if (type == SFX)
+        {
             return Mathf.Clamp01(volume) * SFXVolume;
-        if(type == Ambient)
-            return Mathf.Clamp01(volume) * AmbientVolume;
+        }
 
-        return volume;
+        return Mathf.Clamp01(volume);
     }
-
 }
 
-public enum SoundType
+public enum SoundclipType
 {
     SFX,
-    Music,
-    Ambient
+    Music
 }

@@ -3,6 +3,8 @@ using UnityEngine;
 public static class G 
 {
     public static AudioController audio;
+    public static ProgressbarController progressbarcontrol;
+    public static Feel feel;
 
     public static bool IsPaused => Time.timeScale == 0;
     private static float _currentTimeScale = 1f;
