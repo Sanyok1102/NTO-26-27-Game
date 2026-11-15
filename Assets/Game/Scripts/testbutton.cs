@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class testbutton : MonoBehaviour
 {
-    
     void Awake()
     {
         Button button = GetComponent<Button>();
@@ -19,3 +19,4 @@ public class testbutton : MonoBehaviour
         G.feel.UIPunch(transform);
     }
 }
+    
