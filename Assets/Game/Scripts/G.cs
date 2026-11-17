@@ -1,31 +1,24 @@
 using UnityEngine;
 
-public static class G 
+public static class G
 {
     public static AudioController audio;
-    public static Events events;
-    public static ProgressbarController progressbarcontrol;
     public static Feel feel;
+    public static Events events;
 
-    public static bool IsPaused => Time.timeScale == 0;
-    private static float _currentTimeScale = 1f;
-
-    public static float currentTimeScale
-    {
-        get
-        {
-            return _currentTimeScale; 
-        }
-        set
-        {
-            _currentTimeScale = value; 
-            Time.timeScale = value;    
-        }
-    }
+    public static bool IsPaused { get; private set; }
+    public static bool IsGameOver;
+    public static float TimeScale { get; private set; } = 1f;
 
     public static void SetPaused(bool paused)
     {
-        Time.timeScale = paused ? 0 : currentTimeScale;
+        IsPaused = paused;
+        Time.timeScale = paused ? 0f : TimeScale;
     }
-
+    
+    public static void SetTimeScale(float value)
+    {
+        TimeScale = value;
+        if (!IsPaused) Time.timeScale = value;
+    }
 }

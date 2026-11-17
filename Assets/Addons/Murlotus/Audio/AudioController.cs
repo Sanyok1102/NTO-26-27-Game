@@ -15,6 +15,11 @@ public class AudioController : MonoBehaviour
 
     [Range(0f, 1f)] public float MusicVolume = 1f;
     [Range(0f, 1f)] public float SFXVolume = 1f;
+    
+    [SerializeField] private int maxSfxSources = 16;
+    
+    private const string MusicKey = "vol_music";
+    private const string SfxKey = "vol_sfx";
 
     private void Awake()
     {
@@ -26,6 +31,8 @@ public class AudioController : MonoBehaviour
 
         G.audio = this;
         LoadClips();
+        MusicVolume = PlayerPrefs.GetFloat(MusicKey, MusicVolume);
+        SFXVolume = PlayerPrefs.GetFloat(SfxKey, SFXVolume);
         transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
     }
@@ -229,12 +236,14 @@ public class AudioController : MonoBehaviour
     public void ChangeMusicVolume(float volume)
     {
         MusicVolume = Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(MusicKey, MusicVolume);
         UpdateMusicVolumes();
     }
 
     public void ChangeSFXVolume(float volume)
     {
         SFXVolume = Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(SfxKey, SFXVolume);
         UpdateSFXVolumes();
     }
 
@@ -368,12 +377,11 @@ public class AudioController : MonoBehaviour
     private AudioSource GetFreeSFXSource()
     {
         foreach (AudioSource source in sfxSources)
-        {
             if (source != null && !source.isPlaying)
-            {
                 return source;
-            }
-        }
+
+        if (sfxSources.Count >= maxSfxSources)
+            return sfxSources[0];
 
         AudioSource newSource = CreateAudioSource();
         sfxSources.Add(newSource);

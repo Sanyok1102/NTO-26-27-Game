@@ -17,8 +17,16 @@ MonoBehaviour:
   fileSize: 144.51
   sizeType: 2
   lastModified: 12.02.2026
-  fileExtension: exe
   fileAttribute: 0
+  miniSprite: {fileID: 3582633302143852562, guid: a0370db1846b22741b9d0a72bc77de8e, type: 3}
+  fullSprite: {fileID: 4324932001580994035, guid: 88df4ad137b5e0f49b251c86dd268bd7, type: 3}
+  fileExtension: exe
+  realType: 
   checksum: abs45b4sdf4dfsg45dfs43dg434g3
-  miniSprite: {fileID: 8477613148721345391, guid: 775d8b7f264d0da4d835a639bdf9b4ef, type: 3}
-  fullSprite: {fileID: -2445165918520715391, guid: 856cb4248d39e9d4bb3faf28f8ea4a10, type: 3}
+  publisherSite: mozila.com
+  publisherChecksum: abs45b4sdf4dfsg45dfs43dg434g3
+  signature: 1
+  isArchive: 0
+  unpackedSize: 
+  archiveContents: 
+  threat: 0

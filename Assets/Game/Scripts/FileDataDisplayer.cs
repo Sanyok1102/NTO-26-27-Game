@@ -4,29 +4,48 @@ using UnityEngine.UI;
 
 public class FileDataDisplayer : MonoBehaviour
 {
-    public TMP_Text fileName;
-    public TMP_Text filePath;
-    public TMP_Text fileSize;
-    public TMP_Text LastChanged;
-    public TMP_Text fileExtension;
-    public TMP_Text Attributes;
-    public TMP_Text checksum;
-    public Image sprite;
-    
-    void Start()
+    [SerializeField] private TMP_Text fileName;
+    [SerializeField] private TMP_Text filePath;
+    [SerializeField] private TMP_Text fileSize;
+    [SerializeField] private TMP_Text lastChanged;
+    [SerializeField] private TMP_Text attributes;
+    [SerializeField] private TMP_Text report;
+    [SerializeField] private Image sprite;
+
+    private void OnEnable()
     {
-        G.events.OnPlayerClickFile += DisplayFileInfo;
+        G.events.FileSelected += Show;
+        G.events.CheckCompleted += AppendReport;
+        G.events.FileDecided += Clear;
     }
-    
-    void DisplayFileInfo(FileData data)
+
+    private void OnDisable()
     {
-        fileName.text += data.fileName;
-        filePath.text += data.filePath;
-        fileSize.text += data.fileSize + data.sizeType.ToString();
-        LastChanged.text += data.lastModified;
-        fileExtension.text += data.fileExtension;
-        Attributes.text += data.fileAttribute;
-        checksum.text += data.checksum;
-        sprite.sprite = data.fullSprite;
+        G.events.FileSelected -= Show;
+        G.events.CheckCompleted -= AppendReport;
+        G.events.FileDecided -= Clear;
+    }
+
+    private void Show(FileData d)
+    {
+        fileName.text = d.fileName;
+        filePath.text = d.filePath;
+        fileSize.text = d.SizeText;
+        lastChanged.text = d.lastModified;
+        attributes.text = d.fileAttribute.ToString();
+        report.text = "";
+        sprite.sprite = d.fullSprite;
+        sprite.enabled = true;
+    }
+
+    private void AppendReport(CheckType type, string text)
+    {
+        report.text += $"<b>{type}</b>\n{text}\n\n";
+    }
+
+    private void Clear(FileData d, Decision decision)
+    {
+        fileName.text = filePath.text = fileSize.text = lastChanged.text = attributes.text = report.text = "";
+        sprite.enabled = false;
     }
 }
