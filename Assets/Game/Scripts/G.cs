@@ -3,6 +3,7 @@ using UnityEngine;
 public static class G 
 {
     public static AudioController audio;
+    public static Events events;
     public static ProgressbarController progressbarcontrol;
     public static Feel feel;
 
