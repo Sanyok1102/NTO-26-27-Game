@@ -1,43 +1,44 @@
-using System;
-using UnityEngine;
+public enum ThreatType { None, Virus, ZipBomb }
 
-[CreateAssetMenu(fileName = "FileData", menuName = "Scriptable Objects/FileData")]
-public class FileData : ScriptableObject
+public class FileData
 {
-    [Header("Видно сразу")]
+    public int id;
+    public int seed;
+    public FileType type;
+
     public string fileName;
-    public string filePath;
-    public float fileSize;
-    public SizeType sizeType;
+    public string extension;
+    public string path;
     public string lastModified;
-    public FileAttribute fileAttribute;
-    public Sprite miniSprite;
-    public Sprite fullSprite;
-
-    [Header("Раскрывается проверками")]
-    public string fileExtension;
-    public string realType;
-    public string checksum;
-    public string publisherSite;
-    public string publisherChecksum;
-    public SignatureState signature;
-    public bool isArchive;
+    public float sizeKB;
+    public string source;
+    public string protocol;
+    public bool secureProtocol;
+    public int priority = 1;
+    
+    public bool hasPassword;
+    public string password;
+    public string senderNote;
     public string unpackedSize;
-    [TextArea] public string archiveContents;
 
-    [Header("Правда")]
     public ThreatType threat;
-
     public bool IsThreat => threat != ThreatType.None;
-    public bool HasPublisherChecksum => !string.IsNullOrEmpty(publisherChecksum);
-    public string SizeText => $"{fileSize:0.##} {sizeType}";
+    
+    public bool checkDone;
+    public string evidence;
+
+    public string SizeText => SizeUtil.Format(sizeKB);
+    public string ProtocolText => $"{protocol} ({(secureProtocol ? "защищённый" : "незащищённый")})";
 }
 
-public enum SizeType { B, KB, MB, GB, TB }
-
-[Flags]
-public enum FileAttribute { None = 0, Readonly = 1, Hidden = 2, System = 4 }
-
-public enum SignatureState { Unsigned, Valid, Expired, Invalid }
-
-public enum ThreatType { None, Virus, ZipBomb }
+public static class SizeUtil
+{
+    public static string Format(float kb)
+    {
+        if (kb < 1f) return $"{kb * 1024f:0} Б";
+        if (kb < 1024f) return $"{kb:0.#} КБ";
+        float mb = kb / 1024f;
+        if (mb < 1024f) return $"{mb:0.#} МБ";
+        return $"{mb / 1024f:0.##} ГБ";
+    }
+}

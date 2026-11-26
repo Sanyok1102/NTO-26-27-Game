@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿//TEMP SCRIPT!! REMOVE LATER!!
+using UnityEngine;
 using TMPro;
 
 public class DayFileCounter : MonoBehaviour
