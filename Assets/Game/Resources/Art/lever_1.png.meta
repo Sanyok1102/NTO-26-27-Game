@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: da59ff0a2eba7cb4496a26de6c4a5e5c
+guid: fdcda73b4cc2bee49aba7eb16c7aa682
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4237325592084427219
-    second: mainHUD_BG_0
+      213: 6871754211007000798
+    second: lever_1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,10 +74,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 512
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: mainHUD_BG_0
+      name: lever_1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 320
-        height: 180
+        width: 75
+        height: 53
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3d13dd9fc210eca30800000000000000
-      internalID: 4237325592084427219
+      spriteID: ed0fddafb006d5f50800000000000000
+      internalID: 6871754211007000798
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a44845ff04e569f4f912d2ced452bdd6
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mainHUD_BG_0: 4237325592084427219
+      lever_1_0: 6871754211007000798
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

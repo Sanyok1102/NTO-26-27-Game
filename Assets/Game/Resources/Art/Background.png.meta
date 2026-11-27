@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 814f92e5bf0256944bf11dda0d973523
+guid: 552c2ebbbdbe4ce43927b9680861d11f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1140765379666364664
-    second: levers_0
-  - first:
-      213: 9220019976694467106
-    second: levers_1
+      213: -1955448553306655712
+    second: Background_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -80,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -105,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: levers_0
+      name: Background_0
       rect:
         serializedVersion: 2
-        x: 31
-        y: 24
-        width: 34
-        height: 29
+        x: 0
+        y: 0
+        width: 480
+        height: 270
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -120,30 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8073ce46eef2b20f0800000000000000
-      internalID: -1140765379666364664
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: levers_1
-      rect:
-        serializedVersion: 2
-        x: 255
-        y: 24
-        width: 34
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 22a01eca15714ff70800000000000000
-      internalID: 9220019976694467106
+      spriteID: 024fa93b6e9dcd4e0800000000000000
+      internalID: -1955448553306655712
       vertices: []
       indices: 
       edges: []
@@ -162,8 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      levers_0: -1140765379666364664
-      levers_1: 9220019976694467106
+      Background_0: -1955448553306655712
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

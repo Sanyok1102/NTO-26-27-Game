@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e4084e94f24ceb343915a53b68d18acf
+guid: 850e6fce15831254a98b66c78050e403
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6374200814962919886
-    second: desktop concept 480 270_0
+      213: -6379899925210698884
+    second: ShiftIndicatorEmpty_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: desktop concept 480 270_0
+      name: ShiftIndicatorEmpty_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 480
-        height: 270
+        width: 73
+        height: 33
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ec9ced68ed5b57850800000000000000
-      internalID: 6374200814962919886
+      spriteID: c7b6647f1da0677a0800000000000000
+      internalID: -6379899925210698884
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      desktop concept 480 270_0: 6374200814962919886
+      ShiftIndicatorEmpty_0: -6379899925210698884
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
