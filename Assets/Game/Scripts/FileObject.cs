@@ -51,7 +51,7 @@ public class FileObject : MonoBehaviour
 
         float angle = UnityEngine.Random.Range(-40f, 40f);
         DOTween.Sequence()
-            .Append(root.DOAnchorPosY(targetY, 0.6f).SetEase(Ease.InQuad))
+            .Append(root.DOAnchorPosY(targetY, 0.6f).SetEase(Ease.InBack))
             .Join(body.DOLocalRotate(new Vector3(0f, 0f, angle), 0.6f))
             .OnComplete(() =>
             {

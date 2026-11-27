@@ -15,11 +15,11 @@ MonoBehaviour:
   displayName: Document
   extensions:
   - doc
-  sprite: {fileID: 3582633302143852562, guid: a0370db1846b22741b9d0a72bc77de8e, type: 3}
+  sprite: {fileID: 8345719144967721279, guid: 9f387b48df6cfc045bbd33b13396c8cb, type: 3}
   walk:
-    speed: 350
-    stepHeight: 12
-    stepTime: 0.4
+    speed: 152.5
+    stepHeight: 31.9
+    stepTime: 1.37
     tilt: 3
     stepSfx: step
   minSizeKB: 100
@@ -28,6 +28,6 @@ MonoBehaviour:
   - https
   insecureProtocols:
   - http
-  miniGamePrefab: {fileID: 0}
+  miniGamePrefab: {fileID: 7736322576706856538, guid: 6807708d73a88274088e1858a475f289, type: 3}
   noCheckMessage: "\u0414\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0444\u043E\u0440\u043C\u0430\u0442\u0430 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043D\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F."
   isArchive: 0

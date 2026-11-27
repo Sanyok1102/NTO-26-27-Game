@@ -30,7 +30,7 @@ public class FileStage : MonoBehaviour
         obj.Init(file);
         current = obj;
 
-        obj.Walk(new Vector2(-EdgeX, floorY), new Vector2(0f, floorY), () =>
+        obj.Walk(new Vector2(EdgeX, floorY), new Vector2(0f, floorY), () =>
         {
             obj.Settle();
             G.events.RaiseFileArrived(file);
@@ -44,7 +44,7 @@ public class FileStage : MonoBehaviour
         current = null;
 
         if (decision == Decision.Allow)
-            obj.Walk(new Vector2(0f, floorY), new Vector2(EdgeX, floorY), () => Finish(obj, file, decision));
+            obj.Walk(new Vector2(0f, floorY), new Vector2(-EdgeX, floorY), () => Finish(obj, file, decision));
         else
             obj.Drop(FallY, () => Finish(obj, file, decision));
     }

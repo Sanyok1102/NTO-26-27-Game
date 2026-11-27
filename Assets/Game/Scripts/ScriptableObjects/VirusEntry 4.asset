@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VirusEntry
   id: ZIPMalware
   title: ZIP File Malware
-  text: ZIP Malware hides harmful code inside a .zip archive and can be scanned by locating an archive password and unpacking it. Beware of ZIP-Bombs!
-  image: {fileID: 4324932001580994035, guid: 88df4ad137b5e0f49b251c86dd268bd7, type: 3}
+  category: "\u0423\u0433\u0440\u043E\u0437\u044B"
   unlockedByDefault: 1
+  blocks:
+  - type: 0
+    text: 
+    image: {fileID: 0}

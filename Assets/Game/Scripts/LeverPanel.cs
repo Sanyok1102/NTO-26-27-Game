@@ -9,9 +9,15 @@ public class LeverPanel : MonoBehaviour
 
     private void Awake()
     {
-        allowLever.Pulled += () => Decide(Decision.Allow);
-        deleteLever.Pulled += () => Decide(Decision.Delete);
+        allowLever.Clicked += OnAllowClicked;
+        deleteLever.Clicked += OnDeleteClicked;
         SetArmed(false);
+    }
+
+    private void OnDestroy()
+    {
+        allowLever.Clicked -= OnAllowClicked;
+        deleteLever.Clicked -= OnDeleteClicked;
     }
 
     private void OnEnable()
@@ -30,6 +36,9 @@ public class LeverPanel : MonoBehaviour
         G.events.MiniGameFinished -= OnMiniGameFinished;
     }
 
+    private void OnAllowClicked() => Decide(Decision.Allow);
+    private void OnDeleteClicked() => Decide(Decision.Delete);
+
     private void OnArrived(FileData file)
     {
         current = file;
@@ -47,8 +56,6 @@ public class LeverPanel : MonoBehaviour
     {
         current = null;
         SetArmed(false);
-        allowLever.ResetToTop();
-        deleteLever.ResetToTop();
     }
 
     private void Decide(Decision decision)

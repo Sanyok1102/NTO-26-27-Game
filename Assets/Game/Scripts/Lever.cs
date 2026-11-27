@@ -1,114 +1,72 @@
 ﻿using System;
-using DG.Tweening;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Lever : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class Lever : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] private RectTransform handle;
-    [SerializeField] private float travel = 160f;
-    [SerializeField, Range(0.5f, 1f)] private float threshold = 0.85f;
-    [SerializeField] private Image lamp;
-    [SerializeField] private Color lampOn = new Color(0.4f, 1f, 0.5f);
-    [SerializeField] private Color lampOff = new Color(0.2f, 0.2f, 0.2f);
+    [SerializeField] private Image image;
+    [SerializeField] private Sprite[] frames; // 0: поднят, 1: середина, 2: опущен
+    [SerializeField] private float frameDuration = 0.05f;
+    [SerializeField] private float holdDuration = 0.08f;
 
-    public event Action Pulled;
+    public event Action Clicked;
 
-    private RectTransform handleParent;
-    private float topY;
-    private float grabOffset;
+    private Coroutine animRoutine;
     private bool armed;
-    private bool dragging;
-    private bool locked;
-    private int lastTick;
-
-    private float Progress => Mathf.Clamp01((topY - handle.localPosition.y) / travel);
 
     private void Awake()
     {
-        handleParent = (RectTransform)handle.parent;
-        topY = handle.localPosition.y;
-        SetArmed(false);
+        if (image == null) image = GetComponentInChildren<Image>();
+        ResetToIdle();
+    }
+
+    private void OnDisable()
+    {
+        animRoutine = null;
+        ResetToIdle();
     }
 
     public void SetArmed(bool value)
     {
         armed = value;
-        if (lamp != null) lamp.color = value ? lampOn : lampOff;
-
-        if (!value && dragging)
-        {
-            dragging = false;
-            SpringBack();
-        }
     }
 
-    public void ResetToTop()
+    public void OnPointerClick(PointerEventData eventData)
     {
-        locked = false;
-        SpringBack();
-    }
+        if (!armed || animRoutine != null) return;
+        if (eventData.button != PointerEventData.InputButton.Left) return;
 
-    public void OnBeginDrag(PointerEventData e)
-    {
-        if (!armed || locked) return;
-        if (!TryGetLocalY(e, out float y)) return;
+        if (image != null && frames != null && frames.Length > 1)
+            animRoutine = StartCoroutine(PlayPullAnimation());
 
-        dragging = true;
-        grabOffset = handle.localPosition.y - y;
-        lastTick = 0;
-        handle.DOKill();
-    }
-
-    public void OnDrag(PointerEventData e)
-    {
-        if (!dragging || !TryGetLocalY(e, out float y)) return;
-
-        SetHandleY(Mathf.Clamp(y + grabOffset, topY - travel, topY));
-
-        int tick = Mathf.FloorToInt(Progress * 4f);
-        if (tick > lastTick) G.audio.PlaySFX("tick", 0.5f, 1f + 0.1f * tick);
-        lastTick = tick;
-    }
-
-    public void OnEndDrag(PointerEventData e)
-    {
-        if (!dragging) return;
-        dragging = false;
-
-        if (Progress >= threshold) Commit();
-        else SpringBack();
-    }
-
-    private void Commit()
-    {
-        locked = true;
-        handle.DOKill();
-        handle.DOLocalMoveY(topY - travel, 0.08f).SetLink(gameObject);
         G.audio.PlaySFX("clunk");
         G.feel.ShakeLight();
-        Pulled?.Invoke();
+        Clicked?.Invoke();
     }
 
-    private void SpringBack()
+    private IEnumerator PlayPullAnimation()
     {
-        handle.DOKill();
-        handle.DOLocalMoveY(topY, 0.3f).SetEase(Ease.OutBack).SetLink(gameObject);
+        for (int i = 1; i < frames.Length; i++)
+        {
+            image.sprite = frames[i];
+            float delay = i == frames.Length - 1 ? holdDuration : frameDuration;
+            if (delay > 0f) yield return new WaitForSeconds(delay);
+        }
+
+        for (int i = frames.Length - 2; i >= 0; i--)
+        {
+            image.sprite = frames[i];
+            if (i > 0 && frameDuration > 0f) yield return new WaitForSeconds(frameDuration);
+        }
+
+        animRoutine = null;
     }
 
-    private void SetHandleY(float y)
+    private void ResetToIdle()
     {
-        Vector3 p = handle.localPosition;
-        p.y = y;
-        handle.localPosition = p;
-    }
-
-    private bool TryGetLocalY(PointerEventData e, out float y)
-    {
-        bool ok = RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            handleParent, e.position, e.pressEventCamera, out Vector2 local);
-        y = local.y;
-        return ok;
+        if (image != null && frames != null && frames.Length > 0)
+            image.sprite = frames[0];
     }
 }
