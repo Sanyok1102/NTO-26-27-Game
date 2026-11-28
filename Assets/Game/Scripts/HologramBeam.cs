@@ -13,6 +13,7 @@ public class HologramBeam : MaskableGraphic
     [Header("Настройки луча и градиента")]
     [SerializeField] private float emitterHalfWidth = 12f;
     [SerializeField] private int topCornersOffset;
+    [SerializeField] private float botCornersVerticalOffset;
     [SerializeField] private Color bottomColor = new Color(0f, 0.85f, 1f, 0.75f);
     [SerializeField] private Color topColor = new Color(0f, 0.85f, 1f, 0.10f);
 
@@ -49,8 +50,8 @@ public class HologramBeam : MaskableGraphic
         topRight.x -= topCornersOffset;
         
         Vector2 emitterLocal = transform.InverseTransformPoint(emitterPoint.position);
-        Vector2 botLeft  = emitterLocal + new Vector2(-emitterHalfWidth, 0f);
-        Vector2 botRight = emitterLocal + new Vector2(emitterHalfWidth, 0f);
+        Vector2 botLeft  = emitterLocal + new Vector2(-emitterHalfWidth, botCornersVerticalOffset);
+        Vector2 botRight = emitterLocal + new Vector2(emitterHalfWidth, botCornersVerticalOffset);
         
         Color cBot = bottomColor * color;
         Color cTop = topColor * color;

@@ -19,7 +19,7 @@ MonoBehaviour:
     weight: 1
   infectedChance: 0.4
   zipBombChance: 0.15
-  effectDelayMin: 1
-  effectDelayMax: 3
+  effectDelayMin: 0
+  effectDelayMax: 0
   infectionPenalty: 0.1
   discomfortPenalty: 0.2

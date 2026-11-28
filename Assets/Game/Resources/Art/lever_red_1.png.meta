@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8687cb3a0d3cc8c4f9394eb0597d5e75
+guid: 9ae5da719a938704f90aca440ccc2400
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4126882495801548486
-    second: desktop_0
+      213: 1492667024903512921
+    second: lever animation red2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,10 +74,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 512
+    maxTextureSize: 128
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: desktop_0
+      name: lever animation red2_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 320
-        height: 180
+        width: 75
+        height: 53
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a31a8f73c3e5ab6c0800000000000000
-      internalID: -4126882495801548486
+      spriteID: 953205b20c407b410800000000000000
+      internalID: 1492667024903512921
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4314685c5af696a40b5ef9d246f1e367
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      desktop_0: -4126882495801548486
+      lever animation red2_0: 1492667024903512921
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
