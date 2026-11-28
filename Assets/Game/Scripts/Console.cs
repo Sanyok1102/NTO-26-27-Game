@@ -7,7 +7,8 @@ public class DesktopConsole : MonoBehaviour
     [SerializeField] private Button OpenMiniGameButton;
     [SerializeField] private Button OpenVirusopediaButton;
     [SerializeField] private TMP_Text ConsoleText;
-    [SerializeField] private GameObject VirusopediaWindow;
+    [SerializeField] private VirusopediaWindow VirusopediaWindow;
+    [SerializeField] private GameObject VirusopediaHoloWindow;
     [SerializeField] private GameObject MinigameWindow;
     
     private FileData current;
@@ -17,7 +18,7 @@ public class DesktopConsole : MonoBehaviour
         OpenMiniGameButton.onClick.AddListener(OnMiniGameClicked);
         OpenVirusopediaButton.onClick.AddListener(OnVirusopediaClicked);
         
-        VirusopediaWindow.SetActive(false);
+        VirusopediaHoloWindow.SetActive(false);
         MinigameWindow.SetActive(false);
     }
     
@@ -45,7 +46,8 @@ public class DesktopConsole : MonoBehaviour
         if (G.IsGameOver) return;
         PrintInConsole("> Virusopedia.Open");
 
-        VirusopediaWindow.SetActive(true);
+        VirusopediaHoloWindow.SetActive(true);
+        VirusopediaWindow.Open();
     }
     
     void OnMiniGameClicked()

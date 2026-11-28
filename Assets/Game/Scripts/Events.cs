@@ -20,6 +20,7 @@ public class Events
     public event Action<string> GameOver;
     public event Action<string> LogMessage;
     public event Action<string, bool> ConsoleMessage;
+    public event Action<bool> HoloWindowToggle;
 
     public void RaiseFileStarted(FileData f) => FileStarted?.Invoke(f);
     public void RaiseFileArrived(FileData f) => FileArrived?.Invoke(f);
@@ -35,4 +36,5 @@ public class Events
     public void RaiseGameOver(string reason) => GameOver?.Invoke(reason);
     public void RaiseLogMessage(string text, bool newline = true) => ConsoleMessage?.Invoke(text, newline);
     public void RaiseConsoleMessage(string text, bool newline = true) => ConsoleMessage?.Invoke(text,  newline);
+    public void RaiseHoloWindowToggle(bool value) => HoloWindowToggle?.Invoke(value);
 }
