@@ -1,24 +1,30 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(RawImage))]
 public class PDFMiniGame : MiniGame, IPointerDownHandler, IDragHandler
 {
+    [Header("Скретч-слой")]
     [SerializeField] private int textureWidth = 80;
     [SerializeField] private int textureHeight = 32;
     [SerializeField] private int brushRadius = 4;
-    [SerializeField] private Image HiddenImage;
-    [SerializeField] private Sprite HiddenImageSprite;
-    
     [SerializeField] private Color32 coverColor = new Color32(130, 140, 155, 255);
+
+    [Header("Скрытая подпись")]
+    [SerializeField] private Image HiddenImage;
+    [SerializeField] private Sprite[] CleanSignatures;
+    [SerializeField] private Sprite[] InfectedSignatures;
+
+    [Header("Улики")]
+    [SerializeField, Range(0f, 1f)] private float seenThreshold = 0.15f;
 
     private RawImage rawImage;
     private RectTransform rectTransform;
-    private Camera uiCamera;
-
     private Texture2D tex;
-    private Color32[] initialPixels;
+    private Color32[] pixels;
+    private int erasedCount;
+    private bool strokeActive;
     private Vector2Int lastPixelPos;
 
     private void Awake()
@@ -26,85 +32,108 @@ public class PDFMiniGame : MiniGame, IPointerDownHandler, IDragHandler
         rawImage = GetComponent<RawImage>();
         rectTransform = GetComponent<RectTransform>();
 
-        Canvas canvas = GetComponentInParent<Canvas>();
-        if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
-            uiCamera = canvas.worldCamera;
-        
         tex = new Texture2D(textureWidth, textureHeight, TextureFormat.RGBA32, false);
         tex.filterMode = FilterMode.Point;
         tex.wrapMode = TextureWrapMode.Clamp;
-        
-        initialPixels = new Color32[textureWidth * textureHeight];
-        for (int i = 0; i < initialPixels.Length; i++)
+
+        pixels = new Color32[textureWidth * textureHeight];
+        for (int i = 0; i < pixels.Length; i++)
         {
             int noise = Random.Range(-15, 16);
-            byte r = (byte)Mathf.Clamp(coverColor.r + noise, 0, 255);
-            byte g = (byte)Mathf.Clamp(coverColor.g + noise, 0, 255);
-            byte b = (byte)Mathf.Clamp(coverColor.b + noise, 0, 255);
-            initialPixels[i] = new Color32(r, g, b, 255);
+            pixels[i] = new Color32(
+                (byte)Mathf.Clamp(coverColor.r + noise, 0, 255),
+                (byte)Mathf.Clamp(coverColor.g + noise, 0, 255),
+                (byte)Mathf.Clamp(coverColor.b + noise, 0, 255),
+                255);
         }
 
         rawImage.texture = tex;
-        ResetScratchCard();
-    }
-    
-    private void OnEnable()
-    {
-        if (tex != null) ResetScratchCard();
+        ApplyTexture();
     }
 
-    public void ResetScratchCard()
+    private void OnDestroy()
     {
-        tex.SetPixels32(initialPixels);
-        tex.Apply();
+        if (tex != null) Destroy(tex);
+    }
+
+    public override void Begin(FileData file)
+    {
+        if (HiddenImage == null) return;
+
+        Sprite[] pool = file.IsThreat ? InfectedSignatures : CleanSignatures;
+        bool hasSprite = pool != null && pool.Length > 0;
+
+        HiddenImage.enabled = hasSprite;
+        if (hasSprite)
+            HiddenImage.sprite = pool[new System.Random(file.seed).Next(pool.Length)];
+    }
+
+    public override string GetEvidence()
+    {
+        float seen = (float)erasedCount / pixels.Length;
+
+        return seen < seenThreshold
+            ? "Слой над подписью почти не тронут. Подпись не просмотрена."
+            : $"Слой над подписью снят на {Mathf.RoundToInt(seen * 100f)}%. Подпись просмотрена.";
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (TryGetPixelPos(eventData.position, out Vector2Int pixelPos))
-        {
-            lastPixelPos = pixelPos;
-            EraseCircle(pixelPos.x, pixelPos.y);
-            tex.Apply();
-        }
+        if (!TryGetPixelPos(eventData, out Vector2Int pos)) return;
+
+        strokeActive = true;
+        lastPixelPos = pos;
+        EraseCircle(pos.x, pos.y);
+        ApplyTexture();
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (TryGetPixelPos(eventData.position, out Vector2Int currentPos))
+        if (!TryGetPixelPos(eventData, out Vector2Int pos))
         {
-            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2Int.Distance(lastPixelPos, currentPos)));
-            for (int i = 0; i <= steps; i++)
-            {
-                float t = (float)i / steps;
-                int x = Mathf.RoundToInt(Mathf.Lerp(lastPixelPos.x, currentPos.x, t));
-                int y = Mathf.RoundToInt(Mathf.Lerp(lastPixelPos.y, currentPos.y, t));
-                EraseCircle(x, y);
-            }
-
-            tex.Apply();
-            lastPixelPos = currentPos;
+            strokeActive = false;
+            return;
         }
+
+        if (!strokeActive)
+        {
+            strokeActive = true;
+            lastPixelPos = pos;
+        }
+
+        int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2Int.Distance(lastPixelPos, pos)));
+        for (int i = 0; i <= steps; i++)
+        {
+            float t = (float)i / steps;
+            EraseCircle(
+                Mathf.RoundToInt(Mathf.Lerp(lastPixelPos.x, pos.x, t)),
+                Mathf.RoundToInt(Mathf.Lerp(lastPixelPos.y, pos.y, t)));
+        }
+
+        ApplyTexture();
+        lastPixelPos = pos;
     }
 
-    private bool TryGetPixelPos(Vector2 screenPos, out Vector2Int pixelPos)
+    private bool TryGetPixelPos(PointerEventData eventData, out Vector2Int pixelPos)
     {
         pixelPos = Vector2Int.zero;
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, screenPos, uiCamera, out Vector2 localPoint))
+        
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                rectTransform, eventData.position, eventData.pressEventCamera, out Vector2 local))
             return false;
 
         Rect rect = rectTransform.rect;
-        float normX = (localPoint.x - rect.x) / rect.width;
-        float normY = (localPoint.y - rect.y) / rect.height;
+        if (!rect.Contains(local)) return false;
 
-        pixelPos.x = Mathf.FloorToInt(normX * textureWidth);
-        pixelPos.y = Mathf.FloorToInt(normY * textureHeight);
+        pixelPos.x = Mathf.Clamp(Mathf.FloorToInt((local.x - rect.x) / rect.width * textureWidth), 0, textureWidth - 1);
+        pixelPos.y = Mathf.Clamp(Mathf.FloorToInt((local.y - rect.y) / rect.height * textureHeight), 0, textureHeight - 1);
         return true;
     }
 
     private void EraseCircle(int cx, int cy)
     {
         int rSq = brushRadius * brushRadius;
+
         for (int y = -brushRadius; y <= brushRadius; y++)
         {
             int py = cy + y;
@@ -114,12 +143,20 @@ public class PDFMiniGame : MiniGame, IPointerDownHandler, IDragHandler
             {
                 int px = cx + x;
                 if (px < 0 || px >= textureWidth) continue;
+                if (x * x + y * y > rSq) continue;
 
-                if (x * x + y * y <= rSq)
-                {
-                    tex.SetPixel(px, py, Color.clear);
-                }
+                int index = py * textureWidth + px;
+                if (pixels[index].a == 0) continue;
+
+                pixels[index] = new Color32(0, 0, 0, 0);
+                erasedCount++;
             }
         }
+    }
+
+    private void ApplyTexture()
+    {
+        tex.SetPixels32(pixels);
+        tex.Apply();
     }
 }

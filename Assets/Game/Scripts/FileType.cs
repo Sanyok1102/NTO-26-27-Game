@@ -20,7 +20,7 @@ public class FileType : ScriptableObject
     public Sprite sprite;
     public WalkStyle walk = new WalkStyle();
 
-    [Header("Типичные значения (по ним игрок оценивает риск)")]
+    [Header("Типичные значения")]
     public float minSizeKB = 100f;
     public float maxSizeKB = 4000f;
     public string[] secureProtocols = { "https" };

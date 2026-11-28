@@ -1,37 +1,45 @@
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
-using System.Text.RegularExpressions;
 
+[RequireComponent(typeof(TMP_Text))]
 public class DOCMiniGame : MiniGame
 {
-    private TMP_Text Text;
-    private string originalText;
+    [SerializeField] private string WordToChange = "вирус";
+    [SerializeField, TextArea(3, 10)] private string[] Texts;
 
-    [SerializeField] private string WordToChange;
+    private TMP_Text text;
 
-    void Awake()
+    private void Awake() => text = GetComponent<TMP_Text>();
+
+    public override void Begin(FileData file)
     {
-        Text = gameObject.GetComponent<TMP_Text>();
-        originalText = Text.text;
+        var rng = new System.Random(file.seed);
+
+        if (Texts != null && Texts.Length > 0)
+            text.text = Texts[rng.Next(Texts.Length)];
+
+        if (file.IsThreat)
+            text.text = ReplaceRandomWord(text.text, rng);
     }
     
-    void Start()
+    public override string GetEvidence() => "Документ просмотрен.";
+
+    private string ReplaceRandomWord(string source, System.Random rng)
     {
-        if (IsGameFileVirus) SetRandomWordInText();
-    }
-    
-    string ChangeRandomWord(string text)
-    {
-        MatchCollection matches = Regex.Matches(text, @"[а-яА-ЯёЁa-zA-Z]{3,}");
-        if (matches.Count == 0) return text;
-        Match randomMatch = matches[Random.Range(0, matches.Count)];
-        return text
-            .Remove(randomMatch.Index, randomMatch.Length)
-            .Insert(randomMatch.Index, WordToChange);
-    }
-    
-    void SetRandomWordInText()
-    {
-        Text.text = ChangeRandomWord(originalText);
+        var candidates = new List<Match>();
+
+        foreach (Match match in Regex.Matches(source, @"[а-яА-ЯёЁa-zA-Z]{3,}"))
+        {
+            if (!string.Equals(match.Value, WordToChange, StringComparison.OrdinalIgnoreCase))
+                candidates.Add(match);
+        }
+
+        if (candidates.Count == 0) return source;
+
+        Match target = candidates[rng.Next(candidates.Count)];
+        return source.Remove(target.Index, target.Length).Insert(target.Index, WordToChange);
     }
 }

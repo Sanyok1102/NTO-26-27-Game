@@ -16,6 +16,7 @@ public class HologramBeam : MaskableGraphic
     [SerializeField] private float botCornersVerticalOffset;
     [SerializeField] private Color bottomColor = new Color(0f, 0.85f, 1f, 0.75f);
     [SerializeField] private Color topColor = new Color(0f, 0.85f, 1f, 0.10f);
+    private bool wasTargetActive;
 
     public override Texture mainTexture => beamTexture != null ? beamTexture : base.mainTexture;
     
@@ -27,10 +28,10 @@ public class HologramBeam : MaskableGraphic
 
     private void Update()
     {
-        if (targetWindow != null && targetWindow.gameObject.activeInHierarchy)
-        {
-            SetVerticesDirty();
-        }
+        bool active = targetWindow != null && targetWindow.gameObject.activeInHierarchy;
+        
+        if (active || active != wasTargetActive) SetVerticesDirty();
+        wasTargetActive = active;
     }
 
     protected override void OnPopulateMesh(VertexHelper vh)

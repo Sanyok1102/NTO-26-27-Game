@@ -207,10 +207,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5441982047839568041}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1216.5, y: 435.9}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 6.9711, y: -1.5491028}
+  m_SizeDelta: {x: -362.6582, y: -348.7161}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2531867754618708734
 CanvasRenderer:
@@ -283,10 +283,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 5441982047839568041}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1245.9, y: 483.9}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 11.6184, y: -5.422}
+  m_SizeDelta: {x: -300.6932, y: -300.6933}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8478070272675909646
 CanvasRenderer:
@@ -335,12 +335,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a4e831e81b6e30479025f594177e7a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScratchOffUI
-  IsGameFileVirus: 0
   textureWidth: 80
   textureHeight: 32
   brushRadius: 4
-  HiddenImage: {fileID: 1765221258732116559}
-  HiddenImageSprite: {fileID: -316370689995854300, guid: 6aab2f7581b7f034c85ee357b47c4063, type: 3}
   coverColor:
     serializedVersion: 2
     rgba: 4288384130
+  HiddenImage: {fileID: 1765221258732116559}
+  CleanSignatures:
+  - {fileID: -316370689995854300, guid: 6aab2f7581b7f034c85ee357b47c4063, type: 3}
+  InfectedSignatures:
+  - {fileID: 7482667652216324306, guid: 556717f1630f1e947b0ffd8c01d46c14, type: 3}
+  seenThreshold: 0.15

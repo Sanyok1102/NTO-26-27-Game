@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c86d5f1c4ac4eb596ddf06afd0cdc91, type: 3}
   m_Name: VirusEntry 2
   m_EditorClassIdentifier: Assembly-CSharp::VirusEntry
-  id: ZIPMalware
-  title: ZIP File Malware
-  text: ZIP Malware hides harmful code inside a .zip archive and can be scanned by locating an archive password and unpacking it. Beware of ZIP-Bombs!
-  image: {fileID: 8477613148721345391, guid: 775d8b7f264d0da4d835a639bdf9b4ef, type: 3}
+  id: DOC
+  title: DOCX
+  category: "\u0423\u0433\u0440\u043E\u0437\u044B"
   unlockedByDefault: 1
+  blocks:
+  - type: 0
+    text: "1. \u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435: .doc \u043B\u0438\u0431\u043E .docx\r\n\r\n2. \u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0443\u0435\u043C\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440: 20\u043A\u0431 - 2000 \u043A\u0431\r\n\r\n3. \u041E\u0441\u043E\u0431\u044B\u0435 \u0441\u0432\u043E\u0439\u0441\u0442\u0432\u0430: \u043C\u0430\u043A\u0440\u043E\u0441"
+    image: {fileID: 0}
