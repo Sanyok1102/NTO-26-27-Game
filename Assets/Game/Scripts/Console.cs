@@ -1,0 +1,72 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class DesktopConsole : MonoBehaviour
+{
+    [SerializeField] private Button OpenMiniGameButton;
+    [SerializeField] private Button OpenVirusopediaButton;
+    [SerializeField] private TMP_Text ConsoleText;
+    [SerializeField] private GameObject VirusopediaWindow;
+    [SerializeField] private GameObject MinigameWindow;
+    
+    private FileData current;
+    
+    void Awake()
+    {
+        OpenMiniGameButton.onClick.AddListener(OnMiniGameClicked);
+        OpenVirusopediaButton.onClick.AddListener(OnVirusopediaClicked);
+        
+        VirusopediaWindow.SetActive(false);
+        MinigameWindow.SetActive(false);
+    }
+    
+    private void OnEnable()
+    {
+        G.events.ConsoleMessage += PrintInConsole;
+        G.events.FileArrived += UpdateCurrentFile;
+        G.events.FileDecided += ClearCurrentFile;
+    }
+
+    private void OnDisable()
+    {
+        G.events.ConsoleMessage -= PrintInConsole;
+        G.events.FileArrived -= UpdateCurrentFile;
+        G.events.FileDecided -= ClearCurrentFile;
+    }
+
+    private void PrintInConsole(string text, bool newLine = true)
+    {
+        ConsoleText.text += newLine ? $"\n{text}" : text;
+    }
+    
+    private void OnVirusopediaClicked()
+    {
+        if (G.IsGameOver) return;
+        PrintInConsole("> Virusopedia.Open");
+
+        VirusopediaWindow.SetActive(true);
+    }
+    
+    void OnMiniGameClicked()
+    {
+        if (G.IsGameOver) return;
+        
+        if (current == null)
+        {
+            PrintInConsole("> Unable to launch check: current file is [NULL]");
+            return;
+        }
+        MinigameWindow.SetActive(true);
+    }
+    
+    void UpdateCurrentFile(FileData file)
+    {
+        current = file;
+    }
+    
+    void ClearCurrentFile(FileData file, Decision decision)
+    {
+        current = null;
+    }
+}

@@ -1,4 +1,5 @@
 public enum ThreatType { None, Virus, ZipBomb }
+public enum Extention {PDF, DOC, DOCX, None}
 
 public class FileData
 {
@@ -7,7 +8,8 @@ public class FileData
     public FileType type;
 
     public string fileName;
-    public string extension;
+    public Extention extension;
+    public string extensionn;
     public string path;
     public string lastModified;
     public float sizeKB;
