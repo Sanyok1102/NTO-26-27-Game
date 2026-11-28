@@ -23,7 +23,7 @@ public class PauseMenu : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape)) TogglePause();
     }
 
-    private void TogglePause()
+    public void TogglePause()
     {
         bool pause = !G.IsPaused;
         G.SetPaused(pause);
