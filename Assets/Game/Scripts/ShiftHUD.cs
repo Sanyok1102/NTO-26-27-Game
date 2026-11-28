@@ -29,7 +29,7 @@ public class ShiftHud : MonoBehaviour
 
     private void OnShiftStarted(int day, int total)
     {
-        dayText.text = $"ДЕНЬ {day}";
+        dayText.text = $"СМЕНА {day}";
         progressText.text = $"0 / {total}";
         SetInfection(0f);
         SetDiscomfort(0f);
