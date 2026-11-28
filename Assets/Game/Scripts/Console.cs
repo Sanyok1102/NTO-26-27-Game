@@ -46,6 +46,7 @@ public class DesktopConsole : MonoBehaviour
         if (G.IsGameOver) return;
         PrintInConsole("> Virusopedia.Open");
 
+        G.events.RaiseHoloWindowToggle(true);
         VirusopediaHoloWindow.SetActive(true);
         VirusopediaWindow.Open();
     }
@@ -59,7 +60,8 @@ public class DesktopConsole : MonoBehaviour
             PrintInConsole("> Unable to launch check: current file is [NULL]");
             return;
         }
-        MinigameWindow.SetActive(true);
+        G.events.RaiseMiniGameRequested(current);
+        //MinigameWindow.SetActive(true);
     }
     
     void UpdateCurrentFile(FileData file)

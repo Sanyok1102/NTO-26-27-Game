@@ -20,7 +20,7 @@ MonoBehaviour:
   - type: {fileID: 11400000, guid: b6cb24179a8094dbab94ca9016e848af, type: 2}
     weight: 1
   infectedChance: 0.4
-  zipBombChance: 0.15
+  zipBombChance: 0
   effectDelayMin: 0
   effectDelayMax: 0
   infectionPenalty: 0.1

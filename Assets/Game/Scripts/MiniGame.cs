@@ -21,6 +21,8 @@ public abstract class MiniGame : MonoBehaviour
             default: return GameType.None;
         }
     }
-    
-    public abstract void Begin(FileData file, Action<string> finish);
+
+    [HideInInspector] public bool IsGameFileVirus;
+
+    //public abstract void Begin(FileData file, Action<string> finish);
 }

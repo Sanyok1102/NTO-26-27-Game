@@ -18,7 +18,7 @@ public class HologramBeam : MaskableGraphic
     [SerializeField] private Color topColor = new Color(0f, 0.85f, 1f, 0.10f);
 
     public override Texture mainTexture => beamTexture != null ? beamTexture : base.mainTexture;
-
+    
     protected override void Awake()
     {
         base.Awake();

@@ -3,11 +3,13 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(RawImage))]
-public class ScratchOffUI : MonoBehaviour, IPointerDownHandler, IDragHandler
+public class PDFMiniGame : MiniGame, IPointerDownHandler, IDragHandler
 {
     [SerializeField] private int textureWidth = 80;
     [SerializeField] private int textureHeight = 32;
     [SerializeField] private int brushRadius = 4;
+    [SerializeField] private Image HiddenImage;
+    [SerializeField] private Sprite HiddenImageSprite;
     
     [SerializeField] private Color32 coverColor = new Color32(130, 140, 155, 255);
 
