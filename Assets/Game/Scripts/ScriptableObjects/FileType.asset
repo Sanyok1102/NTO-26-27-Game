@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: FileType
   m_EditorClassIdentifier: Assembly-CSharp::FileType
   displayName: Document
-  extensions: 01000000i
-  sprite: {fileID: 8345719144967721279, guid: 9f387b48df6cfc045bbd33b13396c8cb, type: 3}
+  extensions: 00000000i
+  sprite: {fileID: 2825907898535499988, guid: d885be227fac2481ab53be92a5ee5b03, type: 3}
   walk:
     speed: 152.5
     stepHeight: 31.9

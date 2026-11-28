@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShiftConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShiftConfig
   day: 1
-  fileCount: 4
+  fileCount: 12
   types:
   - type: {fileID: 11400000, guid: aa19c71142ba75e4cb8357ad22273082, type: 2}
     weight: 1

@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 9f387b48df6cfc045bbd33b13396c8cb
+guid: 0dfcbf273f6d242038b1d84068b6e5cd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8345719144967721279
-    second: photo_2026-11-26_23-51-03_0
+      213: -1334662716985400143
+    second: holo_button_bg_0
+  - first:
+      213: 149708305431291262
+    second: holo_button_bg_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +40,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -102,13 +105,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: photo_2026-11-26_23-51-03_0
+      name: holo_button_bg_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 255
-        height: 266
+        y: 34
+        width: 89
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +120,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f315af64853f1d370800000000000000
-      internalID: 8345719144967721279
+      spriteID: 1b4a02b84535a7de0800000000000000
+      internalID: -1334662716985400143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: holo_button_bg_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 89
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e75682d19eed31200800000000000000
+      internalID: 149708305431291262
       vertices: []
       indices: 
       edges: []
@@ -137,7 +162,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      photo_2026-11-26_23-51-03_0: 8345719144967721279
+      holo_button_bg_0: -1334662716985400143
+      holo_button_bg_1: 149708305431291262
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
