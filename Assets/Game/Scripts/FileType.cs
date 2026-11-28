@@ -16,7 +16,7 @@ public class FileType : ScriptableObject
 {
     [Header("Общее")]
     public string displayName;
-    public string[] extensions;
+    public Extention[] extensions;
     public Sprite sprite;
     public WalkStyle walk = new WalkStyle();
 

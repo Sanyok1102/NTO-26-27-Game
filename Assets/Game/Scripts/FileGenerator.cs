@@ -33,7 +33,7 @@ public static class FileGenerator
             id = id,
             seed = rng.Next(),
             type = type,
-            extension = Pick(type.extensions, rng),
+            extension = PickExt(type.extensions, rng),
             priority = rng.Next(1, 4)
         };
 
@@ -118,5 +118,10 @@ public static class FileGenerator
     private static string Pick(string[] array, Random rng)
     {
         return array != null && array.Length > 0 ? array[rng.Next(array.Length)] : "?";
+    }
+    
+    private static Extention PickExt(Extention[] array, Random rng)
+    {
+        return array != null && array.Length > 0 ? array[rng.Next(array.Length)] : Extention.None;
     }
 }

@@ -19,6 +19,7 @@ public class Events
     public event Action<ShiftReport> ShiftEnded;
     public event Action<string> GameOver;
     public event Action<string> LogMessage;
+    public event Action<string, bool> ConsoleMessage;
 
     public void RaiseFileStarted(FileData f) => FileStarted?.Invoke(f);
     public void RaiseFileArrived(FileData f) => FileArrived?.Invoke(f);
@@ -32,5 +33,6 @@ public class Events
     public void RaiseDiscomfortChanged(float v) => DiscomfortChanged?.Invoke(v);
     public void RaiseShiftEnded(ShiftReport r) => ShiftEnded?.Invoke(r);
     public void RaiseGameOver(string reason) => GameOver?.Invoke(reason);
-    public void RaiseLogMessage(string text) => LogMessage?.Invoke(text);
+    public void RaiseLogMessage(string text, bool newline = true) => ConsoleMessage?.Invoke(text, newline);
+    public void RaiseConsoleMessage(string text, bool newline = true) => ConsoleMessage?.Invoke(text,  newline);
 }

@@ -17,8 +17,6 @@ public class VirusopediaWindow : MonoBehaviour
 
     [Header("Окно")]
     [SerializeField] private GameObject window;      // сама панель окна (её скрываем и показываем)
-    [SerializeField] private Button openButton;      // кнопка «ВИРУСОПЕДИЯ» на верхней панели
-    [SerializeField] private Button closeButton;     // кнопка закрытия в заголовке окна
 
     [Header("Список тем (слева)")]
     [SerializeField] private RectTransform topicListContent;
@@ -53,10 +51,6 @@ public class VirusopediaWindow : MonoBehaviour
         }
 
         BuildTopicList();
-
-        if (openButton != null) openButton.onClick.AddListener(Toggle);
-        if (closeButton != null) closeButton.onClick.AddListener(Close);
-
         window.SetActive(false);
     }
 
