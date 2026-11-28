@@ -12,8 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c86d5f1c4ac4eb596ddf06afd0cdc91, type: 3}
   m_Name: VirusEntry 1
   m_EditorClassIdentifier: Assembly-CSharp::VirusEntry
-  id: ZIPMalware
-  title: ZIP File Malware
-  text: ZIP Malware hides harmful code inside a .zip archive and can be scanned by locating an archive password and unpacking it. Beware of ZIP-Bombs!
-  image: {fileID: 3582633302143852562, guid: a0370db1846b22741b9d0a72bc77de8e, type: 3}
+  id: somethingother
+  title: "\u0410\u0447\u043E \u043F\u0438\u0441\u0430\u0442\u044C"
+  category: "\u0423\u0433\u0440\u043E\u0437\u044B"
   unlockedByDefault: 1
+  blocks:
+  - type: 0
+    text: "\u041D\u0443 \u044F \u0445\u0437 \u0447\u0435\u0441\u0442\u043D\u043E"
+    image: {fileID: 0}
+  - type: 0
+    text: "\u042D\u0442\u043E \u043F\u043E \u0441\u0443\u0442\u0438 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u0439 \u0442\u0435\u043A\u0441\u0442 \u0434\u0430????"
+    image: {fileID: 0}
