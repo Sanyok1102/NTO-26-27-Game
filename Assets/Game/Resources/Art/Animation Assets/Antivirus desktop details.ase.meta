@@ -1,0 +1,990 @@
+fileFormatVersion: 2
+guid: 677409991115ef342b8dc93863875a8a
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  importerVersion: 2
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationMethod: 0
+    spriteTessellationDetail: -1
+    spriteGeometrySubdivision: 0
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  previousAsepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
+  asepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 0
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
+  platformSettingsDirtyTick: 639315965609868573
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  animatedSpriteImportData:
+  - name: BG
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 480
+      height: 270
+    spriteID: 9cd0bdcf88da2e144aaabb81383b9da5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+  - name: Desktop BG
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 282
+      width: 480
+      height: 270
+    spriteID: 662f329bda2e46e4091db7319d3dcb3a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 282}
+  - name: Panel
+    originalName: 
+    pivot: {x: 0.5, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 960
+      width: 478
+      height: 56
+    spriteID: b9afaed98d9268e4fad8725400d6d888
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 960}
+  - name: Monitor BG
+    originalName: 
+    pivot: {x: 0.4989247, y: -0.27619046}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 560
+      width: 465
+      height: 210
+    spriteID: da88db772c288b145ab253ce3eeca8fc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 560}
+  - name: Window
+    originalName: 
+    pivot: {x: 0.49758452, y: -0.35057473}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 778
+      width: 207
+      height: 174
+    spriteID: 483a167b8ac4e964db50d9625c5d1c7c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 3, y: 777}
+  - name: Console
+    originalName: 
+    pivot: {x: -0.64285713, y: -0.35057473}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 219
+      y: 778
+      width: 140
+      height: 174
+    spriteID: 072db886d78d40c4a959fc44dc23534b
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 193, y: 773}
+  - name: Properties
+    originalName: 
+    pivot: {x: 1.6357143, y: -0.35057473}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 492
+      y: 4
+      width: 140
+      height: 174
+    spriteID: 83841eee9f24d1e4688e0ba82bdd23fc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 481, y: -26}
+  - name: Infection
+    originalName: 
+    pivot: {x: 1.6357143, y: -10.478261}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 492
+      y: 186
+      width: 140
+      height: 23
+    spriteID: bf473086e84d53b4ebea67acbdce7ab6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 489, y: 184}
+  - name: Discomfort
+    originalName: 
+    pivot: {x: -0.64285713, y: -10.478261}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 492
+      y: 217
+      width: 140
+      height: 23
+    spriteID: 000567718090d634ab2e4e9ccfedddb3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 491, y: 209}
+  - name: Display
+    originalName: 
+    pivot: {x: 0.49748746, y: -10.478261}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 640
+      y: 4
+      width: 199
+      height: 23
+    spriteID: cbca53cdfaefe044a974d25bd50bb81c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 640, y: 4}
+  - name: Infection_1
+    originalName: 
+    pivot: {x: 1.9565217, y: -20.5}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 847
+      y: 4
+      width: 115
+      height: 12
+    spriteID: b8f097aa5bac383488dcf02fa1ab6078
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 847, y: 4}
+  - name: Discomfort_1
+    originalName: 
+    pivot: {x: -0.94017106, y: -16.333334}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 367
+      y: 937
+      width: 117
+      height: 15
+    spriteID: 4fed30f8c79d4164ca911d2baaba7b46
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 367, y: 937}
+  - name: Flattened
+    originalName: 
+    pivot: {x: 2.6575344, y: -0.23529412}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 367
+      y: 778
+      width: 73
+      height: 51
+    spriteID: bba6783c53d3f114c99ff987a3988d3a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 367, y: 778}
+  - name: Flattened_1
+    originalName: 
+    pivot: {x: -1.6575345, y: -0.23529412}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 367
+      y: 837
+      width: 73
+      height: 51
+    spriteID: 522f57eaeb4a41841906b6a4beb4f4d3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 367, y: 837}
+  - name: Flattened_2
+    originalName: 
+    pivot: {x: 1.5205479, y: -0.5151515}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 367
+      y: 896
+      width: 73
+      height: 33
+    spriteID: f967103e523494045bd0e524ee7f40f9
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 367, y: 896}
+  - name: Calendar
+    originalName: 
+    pivot: {x: -1.2727274, y: -0.4878049}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 492
+      y: 248
+      width: 44
+      height: 41
+    spriteID: ef3eb7eff7eceb54e9ea7d7f0eefb35a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 492, y: 248}
+  - name: Pause
+    originalName: 
+    pivot: {x: 0.4999995, y: -0.35714287}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 448
+      y: 896
+      width: 14
+      height: 14
+    spriteID: c099ae0058ac8494687f512bfceccd69
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 448, y: 896}
+  - name: Proektor
+    originalName: 
+    pivot: {x: 0.5000001, y: -0.61290324}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 544
+      y: 248
+      width: 50
+      height: 31
+    spriteID: 07e7450419d117b4d936d17c8a2452a5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 544, y: 248}
+  spriteSheetImportData: []
+  tileSetImportData: []
+  asepriteLayers:
+  - layerIndex: 0
+    uuid:
+      value0: 428224017
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: BG
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: BG
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 480
+        height: 270
+      spriteId: 9cd0bdcf88da2e144aaabb81383b9da5
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 1
+    uuid:
+      value0: 298017571
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Desktop BG
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Desktop BG
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 0
+        width: 480
+        height: 270
+      spriteId: 662f329bda2e46e4091db7319d3dcb3a
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 2
+    uuid:
+      value0: 2515825212
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Panel
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Panel
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 1
+        y: 0
+        width: 478
+        height: 56
+      spriteId: b9afaed98d9268e4fad8725400d6d888
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 3
+    uuid:
+      value0: 3422375001
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Monitor BG
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Monitor BG
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 8
+        y: 58
+        width: 465
+        height: 210
+      spriteId: da88db772c288b145ab253ce3eeca8fc
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 4
+    uuid:
+      value0: 2523127342
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Window
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Window
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 136
+        y: 60
+        width: 210
+        height: 176
+      spriteId: 483a167b8ac4e964db50d9625c5d1c7c
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 5
+    uuid:
+      value0: 783335051
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Console
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Console
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 304
+        y: 56
+        width: 176
+        height: 184
+      spriteId: 072db886d78d40c4a959fc44dc23534b
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 6
+    uuid:
+      value0: 224841753
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Properties
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Properties
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 0
+        y: 31
+        width: 209
+        height: 208
+      spriteId: 83841eee9f24d1e4688e0ba82bdd23fc
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 7
+    uuid:
+      value0: 3229687895
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Infection
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Infection
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 8
+        y: 239
+        width: 148
+        height: 27
+      spriteId: bf473086e84d53b4ebea67acbdce7ab6
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 8
+    uuid:
+      value0: 1887126246
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Discomfort
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Discomfort
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 329
+        y: 233
+        width: 151
+        height: 37
+      spriteId: 000567718090d634ab2e4e9ccfedddb3
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 9
+    uuid:
+      value0: 2852593944
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Display
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Display
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 141
+        y: 241
+        width: 199
+        height: 23
+      spriteId: cbca53cdfaefe044a974d25bd50bb81c
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 10
+    uuid:
+      value0: 2008306897
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Infection_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Infection_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 15
+        y: 246
+        width: 115
+        height: 12
+      spriteId: b8f097aa5bac383488dcf02fa1ab6078
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 11
+    uuid:
+      value0: 2716922270
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Discomfort_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Discomfort_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 350
+        y: 245
+        width: 117
+        height: 15
+      spriteId: 4fed30f8c79d4164ca911d2baaba7b46
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 12
+    uuid:
+      value0: 1811441645
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Flattened
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Flattened
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 46
+        y: 12
+        width: 73
+        height: 51
+      spriteId: bba6783c53d3f114c99ff987a3988d3a
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 13
+    uuid:
+      value0: 3163281591
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Flattened_1
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Flattened_1
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 361
+        y: 12
+        width: 73
+        height: 51
+      spriteId: 522f57eaeb4a41841906b6a4beb4f4d3
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 14
+    uuid:
+      value0: 3163281592
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Flattened_2
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Flattened_2
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 129
+        y: 17
+        width: 73
+        height: 33
+      spriteId: f967103e523494045bd0e524ee7f40f9
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 15
+    uuid:
+      value0: 1292798904
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Calendar
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Calendar
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 296
+        y: 20
+        width: 44
+        height: 41
+      spriteId: ef3eb7eff7eceb54e9ea7d7f0eefb35a
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 16
+    uuid:
+      value0: 2609932600
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Pause
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Pause
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 233
+        y: 5
+        width: 14
+        height: 14
+      spriteId: c099ae0058ac8494687f512bfceccd69
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  - layerIndex: 17
+    uuid:
+      value0: 670708546
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: Proektor
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Proektor
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 215
+        y: 19
+        width: 50
+        height: 31
+      spriteId: 07e7450419d117b4d936d17c8a2452a5
+    linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
+    parentIndex: -1
+  tileSets: []
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  generatePhysicsShape: 0
+  secondarySpriteTextures: []
+  previousTextureSize: {x: 1024, y: 1024}
+  canvasSize: {x: 480, y: 270}

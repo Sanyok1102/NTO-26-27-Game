@@ -37,5 +37,7 @@ public class DesktopConsole : MonoBehaviour
 
         PrintInConsole("> Check.Run");
         Hologram.RequestCheck();
+        
+        G.events.RaiseConsoleMessage("");
     }
 }
