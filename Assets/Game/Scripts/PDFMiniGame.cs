@@ -5,19 +5,18 @@ using UnityEngine.UI;
 [RequireComponent(typeof(RawImage))]
 public class PDFMiniGame : MiniGame, IPointerDownHandler, IDragHandler
 {
-    [Header("Скретч-слой")]
+    [Header("Слой который стираем")]
     [SerializeField] private int textureWidth = 80;
     [SerializeField] private int textureHeight = 32;
     [SerializeField] private int brushRadius = 4;
     [SerializeField] private Color32 coverColor = new Color32(130, 140, 155, 255);
 
-    [Header("Скрытая подпись")]
+    [Header("Подпись")]
     [SerializeField] private Image HiddenImage;
     [SerializeField] private Sprite[] CleanSignatures;
     [SerializeField] private Sprite[] InfectedSignatures;
-
-    [Header("Улики")]
-    [SerializeField, Range(0f, 1f)] private float seenThreshold = 0.15f;
+    
+    [SerializeField, Range(0f, 1f)] private float seenThreshold = 0.15f; //<<на сколько надо стереть слой чтобы проверка засчиталась
 
     private RawImage rawImage;
     private RectTransform rectTransform;
@@ -73,7 +72,7 @@ public class PDFMiniGame : MiniGame, IPointerDownHandler, IDragHandler
         float seen = (float)erasedCount / pixels.Length;
 
         return seen < seenThreshold
-            ? "Слой над подписью почти не тронут. Подпись не просмотрена."
+            ? "Подпись не просмотрена."
             : $"Слой над подписью снят на {Mathf.RoundToInt(seen * 100f)}%. Подпись просмотрена.";
     }
 

@@ -185,8 +185,7 @@ public class ShiftManager : MonoBehaviour
         {
             infection = Mathf.Clamp01(infection + e.amount);
             G.events.RaiseInfectionChanged(infection);
-            //G.events.RaiseLogMessage($"Система: подозрительная активность. Источник: {e.source.fileName}");
-            e.line.outcome = $"Вирус пропущен, проявился {when}";
+            e.line.outcome = "Вирус пропущен";
 
             if (infection >= 1f) G.events.RaiseGameOver("Система заражена");
         }
@@ -194,8 +193,7 @@ public class ShiftManager : MonoBehaviour
         {
             discomfort = Mathf.Clamp01(discomfort + e.amount);
             G.events.RaiseDiscomfortChanged(discomfort);
-            //G.events.RaiseLogMessage($"Пользователь: куда пропал файл {e.source.fileName}?");
-            e.line.outcome = $"Безопасный файл удалён, пользователь пожаловался {when}";
+            e.line.outcome = "Безопасный файл удалён";
 
             if (discomfort >= 1f) G.events.RaiseGameOver("Пользователь потерял терпение");
         }

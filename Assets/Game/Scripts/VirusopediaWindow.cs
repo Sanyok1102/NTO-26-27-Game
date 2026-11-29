@@ -16,20 +16,20 @@ public class VirusopediaWindow : MonoBehaviour
     [SerializeField] private VirusEntry[] entries;
 
     [Header("Окно")]
-    [SerializeField] private GameObject window;      // сама панель окна (её скрываем и показываем)
+    [SerializeField] private GameObject window;
 
     [Header("Список тем (слева)")]
     [SerializeField] private RectTransform topicListContent;
     [SerializeField] private ToggleGroup topicGroup;
     [SerializeField] private Toggle topicPrefab;
-    [SerializeField] private TMP_Text categoryHeaderPrefab;   // необязательно
+    [SerializeField] private TMP_Text categoryHeaderPrefab;
 
     [Header("Содержимое (справа)")]
     [SerializeField] private RectTransform contentRoot;
     [SerializeField] private ScrollRect contentScroll;
-    [SerializeField] private TMP_Text titleText;               // заголовок записи, первый ребёнок contentRoot
+    [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text textBlockPrefab;
-    [SerializeField] private TMP_Text captionPrefab;           // необязательно, иначе подпись берётся из textBlockPrefab
+    [SerializeField] private TMP_Text captionPrefab;
     [SerializeField] private Image imageBlockPrefab;
 
     private readonly HashSet<string> unlocked = new HashSet<string>();
@@ -54,8 +54,6 @@ public class VirusopediaWindow : MonoBehaviour
         window.SetActive(false);
     }
 
-    // ───── Публичный API ─────
-
     public void Open()
     {
         window.SetActive(true);
@@ -72,8 +70,7 @@ public class VirusopediaWindow : MonoBehaviour
         if (IsOpen) Close();
         else Open();
     }
-
-    // Открыть запись (например, после встречи с угрозой)
+    
     public void Unlock(string id)
     {
         if (!unlocked.Add(id)) return;
@@ -87,7 +84,6 @@ public class VirusopediaWindow : MonoBehaviour
         }
     }
 
-    // Открыть окно сразу на нужной записи (например, по кнопке «Сверить с вирусопедией»)
     public void OpenTo(string id)
     {
         foreach (VirusEntry entry in entries)
@@ -100,8 +96,6 @@ public class VirusopediaWindow : MonoBehaviour
 
         Debug.LogWarning($"Virusopedia: запись '{id}' не найдена");
     }
-
-    // ───── Список тем ─────
 
     private void BuildTopicList()
     {
@@ -163,8 +157,6 @@ public class VirusopediaWindow : MonoBehaviour
         Show(entry);
     }
 
-    // ───── Содержимое ─────
-
     private void Show(VirusEntry entry)
     {
         current = entry;
@@ -188,14 +180,14 @@ public class VirusopediaWindow : MonoBehaviour
 
         LayoutRebuilder.ForceRebuildLayoutImmediate(contentRoot);
         contentScroll.StopMovement();
-        contentScroll.verticalNormalizedPosition = 1f; // всегда начинаем сверху
+        contentScroll.verticalNormalizedPosition = 1f;
     }
 
     private void ClearBlocks()
     {
         foreach (GameObject go in spawned)
         {
-            go.SetActive(false); // чтобы раскладка не считала объект до конца кадра
+            go.SetActive(false);
             Destroy(go);
         }
 
@@ -218,8 +210,7 @@ public class VirusopediaWindow : MonoBehaviour
         Image view = Instantiate(imageBlockPrefab, contentRoot);
         view.sprite = sprite;
         view.preserveAspect = true;
-
-        // Высота по пропорциям картинки при текущей ширине области, не больше оригинала
+        
         float width = contentRoot.rect.width - (contentLayout != null ? contentLayout.padding.horizontal : 0f);
         if (width <= 0f) width = sprite.rect.width;
         float height = Mathf.Min(sprite.rect.height, width * sprite.rect.height / sprite.rect.width);

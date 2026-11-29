@@ -9,10 +9,10 @@ public class EntryBlock
     public BlockType type;
 
     [TextArea(3, 12)]
-    [Tooltip("Для Text: сам текст. Для Image: подпись под картинкой (можно оставить пустой)")]
+    [Tooltip("Для Text: сам текст. Для Image: подпись под картинкой")]
     public string text;
 
-    [Tooltip("Только для Image")]
+    [Tooltip("Используется только для Image")]
     public Sprite image;
 }
 
