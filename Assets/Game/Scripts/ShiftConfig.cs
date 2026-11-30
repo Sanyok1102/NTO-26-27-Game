@@ -23,6 +23,6 @@ public class ShiftConfig : ScriptableObject
     public int effectDelayMax = 3;
 
     [Header("Штрафы")]
-    public float infectionPenalty = 0.2f;
-    public float discomfortPenalty = 0.2f;
+    public int infectionPenalty = 1;
+    public int discomfortPenalty = 1;
 }

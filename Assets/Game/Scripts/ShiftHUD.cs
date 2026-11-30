@@ -4,13 +4,11 @@ using UnityEngine.UI;
 
 public class ShiftHud : MonoBehaviour
 {
-    [SerializeField] private TMP_Text dayText;
     [SerializeField] private TMP_Text progressText;
-    [SerializeField] private Slider infectionBar;
-    [SerializeField] private TMP_Text infectionLabel;
-    [SerializeField] private Slider discomfortBar;
-    [SerializeField] private TMP_Text discomfortLabel;
-
+    [SerializeField] private GameObject[] infectionBarLamps;
+    [SerializeField] private GameObject[] discomfortBarLamps;
+    [SerializeField] private int discomfortDamage;
+    [SerializeField] private int infectionDamage;
     private void OnEnable()
     {
         G.events.ShiftStarted += OnShiftStarted;
@@ -29,23 +27,32 @@ public class ShiftHud : MonoBehaviour
 
     private void OnShiftStarted(int day, int total)
     {
-        dayText.text = $"СМЕНА {day}";
         progressText.text = $"0 / {total}";
-        SetInfection(0f);
-        SetDiscomfort(0f);
+        infectionBarLamps[0].SetActive(false);
+        infectionBarLamps[1].SetActive(false);
+        infectionBarLamps[2].SetActive(false);
+        infectionBarLamps[3].SetActive(false);
+        infectionBarLamps[4].SetActive(false);
+        discomfortBarLamps[0].SetActive(false);
+        discomfortBarLamps[1].SetActive(false);
+        discomfortBarLamps[2].SetActive(false);
+        discomfortBarLamps[3].SetActive(false);
+        discomfortBarLamps[4].SetActive(false);
+        infectionDamage = -1;
+        discomfortDamage = -1;
     }
 
     private void OnProgress(int done, int total) => progressText.text = $"{done} / {total}";
 
-    private void SetInfection(float value)
+    private void SetInfection(int value)
     {
-        infectionBar.SetSmooth(value);
-        infectionLabel.text = $"ЗАРАЖЕНИЕ {Mathf.RoundToInt(value * 100f)}%";
+        infectionDamage += value;
+        infectionBarLamps[infectionDamage].SetActive(true);
     }
 
-    private void SetDiscomfort(float value)
+    private void SetDiscomfort(int value)
     {
-        discomfortBar.SetSmooth(value);
-        discomfortLabel.text = $"НЕУДОБСТВО {Mathf.RoundToInt(value * 100f)}%";
+        discomfortDamage += 1;
+        discomfortBarLamps[discomfortDamage].SetActive(true);
     }
 }

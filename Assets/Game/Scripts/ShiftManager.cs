@@ -48,8 +48,8 @@ public class ShiftManager : MonoBehaviour
     private ShiftState state = ShiftState.Idle;
     private int nextIndex;
     private int resolved;
-    private float infection;
-    private float discomfort;
+    private int infection;
+    private int discomfort;
 
     private void OnEnable()
     {
@@ -80,8 +80,8 @@ public class ShiftManager : MonoBehaviour
         report = new ShiftReport { day = config.day };
         nextIndex = 0;
         resolved = 0;
-        infection = 0f;
-        discomfort = 0f;
+        infection = 0;
+        discomfort = 0;
 
         G.events.RaiseShiftStarted(config.day, queue.Count);
         SendNextFile();
@@ -183,19 +183,19 @@ public class ShiftManager : MonoBehaviour
 
         if (e.kind == EffectKind.Infection)
         {
-            infection = Mathf.Clamp01(infection + e.amount);
+            infection = 1;
             G.events.RaiseInfectionChanged(infection);
             e.line.outcome = "Вирус пропущен";
 
-            if (infection >= 1f) G.events.RaiseGameOver("Система заражена");
+            if (infection >= 5f) G.events.RaiseGameOver("Система заражена");
         }
         else
         {
-            discomfort = Mathf.Clamp01(discomfort + e.amount);
+            discomfort = 1;
             G.events.RaiseDiscomfortChanged(discomfort);
             e.line.outcome = "Безопасный файл удалён";
 
-            if (discomfort >= 1f) G.events.RaiseGameOver("Пользователь потерял терпение");
+            if (discomfort >= 5f) G.events.RaiseGameOver("Пользователь потерял терпение");
         }
     }
 

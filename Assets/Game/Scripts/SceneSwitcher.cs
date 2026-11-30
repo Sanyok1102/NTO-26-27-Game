@@ -7,6 +7,11 @@ public class SceneSwitcher : MonoBehaviour
     {
         SceneManager.LoadScene(sceneName);
     }
+
+    public void LoadingBar()
+    {
+        SceneManager.LoadScene("Beginning");
+    }
     
     public void ExitGame()
     {

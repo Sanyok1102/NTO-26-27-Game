@@ -14,8 +14,8 @@ public class Events
 
     public event Action<int, int> ShiftStarted;
     public event Action<int, int> ShiftProgress;
-    public event Action<float> InfectionChanged;
-    public event Action<float> DiscomfortChanged;
+    public event Action<int> InfectionChanged;
+    public event Action<int> DiscomfortChanged;
     public event Action<ShiftReport> ShiftEnded;
     public event Action<string> GameOver;
     public event Action<string, bool> ConsoleMessage;
@@ -28,8 +28,8 @@ public class Events
     public void RaiseMiniGameFinished(FileData f, string evidence) => MiniGameFinished?.Invoke(f, evidence);
     public void RaiseShiftStarted(int day, int total) => ShiftStarted?.Invoke(day, total);
     public void RaiseShiftProgress(int done, int total) => ShiftProgress?.Invoke(done, total);
-    public void RaiseInfectionChanged(float v) => InfectionChanged?.Invoke(v);
-    public void RaiseDiscomfortChanged(float v) => DiscomfortChanged?.Invoke(v);
+    public void RaiseInfectionChanged(int v) => InfectionChanged?.Invoke(v);
+    public void RaiseDiscomfortChanged(int v) => DiscomfortChanged?.Invoke(v);
     public void RaiseShiftEnded(ShiftReport r) => ShiftEnded?.Invoke(r);
     public void RaiseGameOver(string reason) => GameOver?.Invoke(reason);
     public void RaiseLogMessage(string text, bool newline = true) => ConsoleMessage?.Invoke(text, newline);
