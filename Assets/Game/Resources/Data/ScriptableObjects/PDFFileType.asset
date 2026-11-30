@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d8f4852cfdf48dc89ede16792f74c7e, type: 3}
-  m_Name: FileType
+  m_Name: PDFFileType
   m_EditorClassIdentifier: Assembly-CSharp::FileType
-  displayName: Document
+  displayName: "\u042D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u044B\u0439 \u0434\u043E\u043A\u0443\u043C\u0435\u043D\u0442"
   extensions: 00000000i
   sprite: {fileID: 2825907898535499988, guid: d885be227fac2481ab53be92a5ee5b03, type: 3}
   walk:
@@ -27,6 +27,6 @@ MonoBehaviour:
   - https
   insecureProtocols:
   - http
-  miniGamePrefab: {fileID: 7736322576706856538, guid: 6807708d73a88274088e1858a475f289, type: 3}
+  miniGamePrefab: {fileID: 0}
   noCheckMessage: "\u0414\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0444\u043E\u0440\u043C\u0430\u0442\u0430 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043D\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F."
   isArchive: 0

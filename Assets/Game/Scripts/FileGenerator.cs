@@ -41,10 +41,25 @@ public static class FileGenerator
             ? ThreatType.None
             : (type.isArchive && rng.NextDouble() < config.zipBombChance ? ThreatType.ZipBomb : ThreatType.Virus);
 
-        file.fileName = $"{Pick(BaseNames, rng)}_{rng.Next(1, 100):00}.{file.extension}";
+        file.fileName = infected ? $"{Pick(BaseNames, rng)}_{rng.Next(1, 100):00}.{file.extension}": $"{Pick(BaseNames, rng)}_{rng.Next(1, 100):00}";
         file.path = $"C:\\Downloads\\{file.fileName}";
         file.lastModified = DateTime.Now.AddDays(-rng.Next(1, 700)).ToString("dd.MM.yyyy");
 
+file.threat = !infected
+            ? ThreatType.None
+            : (type.isArchive && rng.NextDouble() < config.zipBombChance ? ThreatType.ZipBomb : ThreatType.Virus);
+
+        bool hasExtInName  = infected && rng.NextDouble() < 0.35;
+        bool hasFutureDate = infected && rng.NextDouble() < 0.35; 
+        bool insecure      = infected && rng.NextDouble() < 0.60;
+        
+        string baseName = $"{Pick(BaseNames, rng)}_{rng.Next(1, 100):00}";
+        file.fileName = hasExtInName ? $"{baseName}.{file.extension.ToString().ToLower()}" : baseName;
+        file.path = $"C:/Downloads/{file.fileName}";
+        
+        int daysOffset = hasFutureDate ? rng.Next(1, 365) : -rng.Next(1, 700);
+        file.lastModified = DateTime.Now.AddDays(daysOffset).ToString("dd.MM.yyyy");
+        
         if (file.threat == ThreatType.ZipBomb)
         {
             file.sizeKB = rng.Next(20, 80);
@@ -52,22 +67,21 @@ public static class FileGenerator
         }
         else
         {
-            file.sizeKB = RollSize(type, rng, infected ? 0.5 : 0.1);
+            file.sizeKB = RollSize(type, rng, infected ? 0.5 : 0.0);
             if (type.isArchive)
                 file.unpackedSize = SizeUtil.Format(file.sizeKB * (float)(2 + rng.NextDouble() * 4));
         }
-
-        bool insecure = rng.NextDouble() < (infected ? 0.65 : 0.2);
+        
         string[] pool = insecure ? type.insecureProtocols : type.secureProtocols;
-        if (pool == null || pool.Length == 0)
+        if (insecure && (pool == null || pool.Length == 0))
         {
-            insecure = !insecure;
-            pool = insecure ? type.insecureProtocols : type.secureProtocols;
+            insecure = false;
+            pool = type.secureProtocols;
         }
         file.protocol = Pick(pool, rng);
         file.secureProtocol = !insecure;
-
-        bool badSource = rng.NextDouble() < (infected ? 0.5 : 0.1);
+        
+        bool badSource = infected && rng.NextDouble() < 0.5;
         file.source = Pick(badSource ? BadSources : GoodSources, rng);
         
         if (type.isArchive)

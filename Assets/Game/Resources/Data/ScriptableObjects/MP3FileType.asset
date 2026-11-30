@@ -10,23 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d8f4852cfdf48dc89ede16792f74c7e, type: 3}
-  m_Name: FileType 1
+  m_Name: MP3FileType
   m_EditorClassIdentifier: Assembly-CSharp::FileType
-  displayName: Document
-  extensions: 02000000i
-  sprite: {fileID: 21300000, guid: 83d87840e6bf14d9d8f0473ca1ddcf4c, type: 3}
+  displayName: "\u0417\u0432\u0443\u043A\u043E\u0432\u043E\u0439 \u0444\u0430\u0439\u043B"
+  extensions: 03000000i
+  sprite: {fileID: -5921029268504285341, guid: cf0ed9570358c4363b25f2cb5df987f0, type: 3}
   walk:
-    speed: 300
-    stepHeight: 31.9
-    stepTime: 1.37
-    tilt: 3
+    speed: 218.8
+    stepHeight: 63.9
+    stepTime: 4.44
+    tilt: 1
     stepSfx: step
-  minSizeKB: 100
-  maxSizeKB: 4000
+  minSizeKB: 2000
+  maxSizeKB: 20000
   secureProtocols:
   - https
   insecureProtocols:
   - http
-  miniGamePrefab: {fileID: 7736322576706856538, guid: 6807708d73a88274088e1858a475f289, type: 3}
+  miniGamePrefab: {fileID: 0}
   noCheckMessage: "\u0414\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0444\u043E\u0440\u043C\u0430\u0442\u0430 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u043D\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F."
   isArchive: 0
