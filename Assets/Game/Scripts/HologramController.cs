@@ -65,7 +65,11 @@ public class HologramController : MonoBehaviour
 
     public void OpenVirusopedia()
     {
-        if (!TryOpen(Page.Virusopedia)) return;
+        if (!TryOpen(Page.Virusopedia)) 
+        {
+            G.audio.PlaySFX("sfx-click");
+            return;
+        }
 
         virusopediaWindow.SetActive(true);
         virusopedia.Open();
@@ -86,12 +90,14 @@ public class HologramController : MonoBehaviour
         if (IsOpen)
         {
             G.events.RaiseConsoleMessage("Hologram is busy: close the current window");
+            G.audio.PlaySFX("sfx-click");
             return;
         }
 
         if (current == null)
         {
             G.events.RaiseConsoleMessage("> Unable to launch check: current file is [NULL]");
+            G.audio.PlaySFX("sfx-click");
             return;
         }
 
@@ -100,6 +106,7 @@ public class HologramController : MonoBehaviour
         if (file.checkDone)
         {
             G.events.RaiseConsoleMessage($"Check already completed: {file.fileName}");
+            G.audio.PlaySFX("sfx-click");
             return;
         }
 
@@ -107,6 +114,7 @@ public class HologramController : MonoBehaviour
         if (prefab == null)
         {
             CompleteCheck(file, "Для этого формата проверка не предусмотрена.");
+            G.audio.PlaySFX("sfx-click");
             return;
         }
         
@@ -127,6 +135,7 @@ public class HologramController : MonoBehaviour
         activeGame.Begin(file);
         G.events.RaiseConsoleMessage($"Check started: {file.fileName}");
         G.events.RaiseMiniGameRequested(file);
+        G.audio.PlaySFX("minigame-open");
     }
 
     public void Close()

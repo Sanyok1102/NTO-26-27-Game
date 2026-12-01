@@ -22,6 +22,11 @@ public class EndScreen : MonoBehaviour
         EndScreengo.SetActive(false);
     }
     
+    void OnDisable()
+    {
+        G.events.ShiftEnded -= ShowScreen;
+    }
+    
     void ShowScreen(ShiftReport r)
     {
         EndScreengo.SetActive(true);

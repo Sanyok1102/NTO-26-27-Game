@@ -55,7 +55,6 @@ public class FileObject : MonoBehaviour
             .Join(body.DOLocalRotate(new Vector3(0f, 0f, angle), 0.6f))
             .OnComplete(() =>
             {
-                G.audio.PlaySFX("thud");
                 onDone?.Invoke();
             })
             .SetLink(gameObject);

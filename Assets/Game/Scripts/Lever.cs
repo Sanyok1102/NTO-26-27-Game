@@ -40,8 +40,7 @@ public class Lever : MonoBehaviour, IPointerClickHandler
 
         if (image != null && frames != null && frames.Length > 1)
             animRoutine = StartCoroutine(PlayPullAnimation());
-
-        G.audio.PlaySFX("clunk");
+        
         G.feel.ShakeLight();
         Clicked?.Invoke();
     }

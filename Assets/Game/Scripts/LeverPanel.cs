@@ -66,6 +66,14 @@ public class LeverPanel : MonoBehaviour
         current = null;
         SetArmed(false);
         G.events.RaiseFileDecided(file, decision);
+        if (decision == Decision.Allow)
+        {
+            G.audio.PlaySFX("allow-lever");
+        }
+        else if (decision == Decision.Delete)
+        {
+            G.audio.PlaySFX("deny-lever");
+        }
     }
 
     private void SetArmed(bool value)
