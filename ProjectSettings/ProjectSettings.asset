@@ -14,9 +14,9 @@ PlayerSettings:
   accelerometerFrequency: 60
   companyName: "\xC6THERLAND"
   productName: N0T_4_V1RUS
-  defaultCursor: {fileID: 0}
+  defaultCursor: {fileID: 2800000, guid: 4b4b2d7bb55314d3e96f9e5d60a13ab9, type: 3}
   cursorHotspot: {x: 0, y: 0}
-  m_SplashScreenBackgroundColor: {r: 0.0627451, g: 0.03529412, b: 0.105882354, a: 1}
+  m_SplashScreenBackgroundColor: {r: 0.015686275, g: 0, b: 0.03137255, a: 1}
   m_ShowUnitySplashScreen: 1
   m_ShowUnitySplashLogo: 0
   m_SplashScreenOverlayOpacity: 1
@@ -151,7 +151,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 0.1
+  bundleVersion: 0.2
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0

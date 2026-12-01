@@ -46,7 +46,7 @@ public class ShiftHud : MonoBehaviour
 
     private void SetInfection(int value)
     {
-        infectionDamage += value;
+        infectionDamage += 1;
         infectionBarLamps[infectionDamage].SetActive(true);
     }
 

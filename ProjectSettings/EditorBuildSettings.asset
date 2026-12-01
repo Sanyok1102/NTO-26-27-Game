@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Game/Scenes/Shift One.unity
     guid: 26a7e948c99234e20a2ae133d6e2f9a3
   - enabled: 1
+    path: Assets/Game/Scenes/Shift Two.unity
+    guid: f2a5e77da01e14e80808927166fafea6
+  - enabled: 1
     path: Assets/Game/Scenes/End.unity
     guid: 08e671069f1afb741b38150e019ebf51
   m_configObjects:

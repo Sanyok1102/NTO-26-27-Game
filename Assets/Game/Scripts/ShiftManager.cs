@@ -183,7 +183,7 @@ public class ShiftManager : MonoBehaviour
 
         if (e.kind == EffectKind.Infection)
         {
-            infection = 1;
+            infection += 1;
             G.events.RaiseInfectionChanged(infection);
             e.line.outcome = "Вирус пропущен";
 
@@ -191,7 +191,7 @@ public class ShiftManager : MonoBehaviour
         }
         else
         {
-            discomfort = 1;
+            discomfort += 1;
             G.events.RaiseDiscomfortChanged(discomfort);
             e.line.outcome = "Безопасный файл удалён";
 

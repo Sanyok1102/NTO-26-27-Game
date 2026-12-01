@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FileType
   displayName: "\u0417\u0432\u0443\u043A\u043E\u0432\u043E\u0439 \u0444\u0430\u0439\u043B"
   extensions: 03000000i
-  sprite: {fileID: -5921029268504285341, guid: cf0ed9570358c4363b25f2cb5df987f0, type: 3}
+  sprite: {fileID: 21300000, guid: cf0ed9570358c4363b25f2cb5df987f0, type: 3}
   walk:
     speed: 218.8
     stepHeight: 63.9

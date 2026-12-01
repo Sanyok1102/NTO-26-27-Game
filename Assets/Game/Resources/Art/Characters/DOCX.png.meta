@@ -3,17 +3,17 @@ guid: 83d87840e6bf14d9d8f0473ca1ddcf4c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3340427930857065064
-    second: DOCX_0
+      213: 2757472899296635535
+    second: docx_0
   - first:
-      213: 9057428183510504357
-    second: DOCX_1
+      213: -5460171231545391463
+    second: docx_1
   - first:
-      213: -5730157051432611394
-    second: DOCX_2
+      213: 7559995937617870357
+    second: docx_2
   - first:
-      213: 584991298205142910
-    second: DOCX_3
+      213: -312428320831044932
+    second: docx_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -86,7 +86,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -111,13 +111,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DOCX_0
+      name: docx_0
       rect:
         serializedVersion: 2
-        x: 74
-        y: 134
-        width: 127
-        height: 92
+        x: 18
+        y: 26
+        width: 27
+        height: 20
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -126,20 +126,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 895b877ce7a64a1d0800000000000000
-      internalID: -3340427930857065064
+      spriteID: f8aa7500ef2844620800000000000000
+      internalID: 2757472899296635535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DOCX_1
+      name: docx_1
       rect:
         serializedVersion: 2
-        x: 99
-        y: 224
-        width: 47
-        height: 77
+        x: 23
+        y: 44
+        width: 11
+        height: 17
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -148,20 +148,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5a351c0d1f272bd70800000000000000
-      internalID: 9057428183510504357
+      spriteID: 9960ee2b1339934b0800000000000000
+      internalID: -5460171231545391463
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DOCX_2
+      name: docx_2
       rect:
         serializedVersion: 2
-        x: 69
+        x: 17
         y: 0
-        width: 82
-        height: 131
+        width: 18
+        height: 27
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -170,20 +170,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eb1d82a75846a70b0800000000000000
-      internalID: -5730157051432611394
+      spriteID: 51efb1d20408ae860800000000000000
+      internalID: 7559995937617870357
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DOCX_3
+      name: docx_3
       rect:
         serializedVersion: 2
-        x: 169
-        y: 69
-        width: 72
-        height: 62
+        x: 37
+        y: 13
+        width: 16
+        height: 14
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -192,8 +192,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e7f463e7c7e4e1800800000000000000
-      internalID: 584991298205142910
+      spriteID: cb20817f8180aabf0800000000000000
+      internalID: -312428320831044932
       vertices: []
       indices: 
       edges: []
@@ -212,10 +212,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DOCX_0: -3340427930857065064
-      DOCX_1: 9057428183510504357
-      DOCX_2: -5730157051432611394
-      DOCX_3: 584991298205142910
+      docx_0: 2757472899296635535
+      docx_1: -5460171231545391463
+      docx_2: 7559995937617870357
+      docx_3: -312428320831044932
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
